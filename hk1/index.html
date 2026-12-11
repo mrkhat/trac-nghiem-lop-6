@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Nội dung học HK1 lớp 6 — Học theo từng câu hỏi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--surface:#fff;--surface2:#FFF1DC;--ink:#2B2118;--muted:#6B5D4F;--line:#F0DDC2;--orange:#E85D1A;--teal:#0E7C6B;--teal-bg:#E0F2EE;--blue:#1D5FBF;--blue-bg:#E3EDFB;--green-bg:#E6F3E6;--pink-bg:#FDE8EF;--amber-bg:#FFF3CD;--vd:#7C3AED;--vd-bg:#EFE9FD;--radius:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1712;--surface:#2A221B;--surface2:#33291F;--ink:#F7EEDD;--muted:#C9B8A3;--line:#4A3B2C;--teal-bg:#173D36;--blue-bg:#1B2F4D;--green-bg:#1E3520;--pink-bg:#3D1F2B;--amber-bg:#3A2F14;--vd-bg:#2E2145}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.25}
+button{min-height:44px;cursor:pointer;font-family:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 60px}
+.hero{padding:26px 0 6px}
+.badge{display:inline-block;background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,44px);margin:12px 0 8px}.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);margin:0;max-width:700px}
+.howto{background:var(--surface);border:2px solid var(--orange);border-radius:var(--radius);padding:14px 16px;margin:18px 0}
+.progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:var(--orange);width:0%}
+.small{font-size:14px;color:var(--muted)}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.nav-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.nav-scroll::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 15px;font-weight:700;font-size:15px}
+.nav-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav-btn.hot{border-color:var(--orange);color:var(--orange)}.nav-btn.hot.active{background:var(--orange);color:#fff}
+.subject{display:none;padding-top:20px}.subject.active{display:block}
+.subj-head{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.subj-icon{font-size:30px;background:var(--surface2);width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+.subj-head h2{margin:0;font-size:27px}.subj-head p{margin:0;color:var(--muted)}
+.note{background:var(--amber-bg);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+.lesson h3{margin:0 0 4px;font-size:20px;color:var(--orange)}
+.lesson h3.teal{color:var(--teal)}.lesson h3.blue{color:var(--blue)}
+.lesson .count{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.qa{border-top:1px dashed var(--line);padding:12px 0}
+.qa:first-of-type{border-top:none}
+.qq{margin:0 0 8px;font-weight:700;font-size:16.5px}
+.qq .num{color:var(--orange)}
+.qa.vd .qq .num{color:var(--vd)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--vd-bg);color:var(--vd);vertical-align:2px;margin-left:6px}
+.ans-btn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:40px}
+.ans{display:none;background:var(--green-bg);border-radius:12px;padding:10px 13px;margin-top:8px;font-size:15.5px}
+.qa.vd .ans{background:var(--vd-bg)}
+.ans.show{display:block}
+.mark-btn{width:100%;margin-top:12px;background:var(--teal);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:16px}
+.mark-btn.done{background:var(--surface2);color:var(--muted)}
+
+.note a{color:var(--blue);font-weight:700}
+#tinQuiz{scroll-margin-top:84px}
+.quiz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip:disabled{opacity:.45;cursor:default}
+.chip-reset{margin-left:auto;font-size:14px;padding:7px 13px}
+.quiz-score{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:15px;color:var(--muted)}
+.quiz-score b{color:var(--ink)}
+.quiz-prog{margin:8px 0 2px}
+.quiz-done{background:var(--green-bg);border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:600}
+.quiz-card{margin-top:12px}
+.quiz-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}
+.quiz-tag{background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.quiz-tag2{background:var(--blue-bg);color:var(--blue)}
+.quiz-pos{margin-left:auto;font-weight:700}
+.quiz-q{font-size:18px;font-weight:700;margin:4px 0 14px;white-space:pre-wrap}
+.opt-btn{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 14px;margin:9px 0;font-size:16.5px;line-height:1.5}
+.opt-btn:not(:disabled):hover{border-color:var(--orange)}
+.opt-letter{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt-btn.right{background:var(--green-bg);border-color:var(--teal)}
+.opt-btn.right .opt-letter{background:var(--teal);color:#fff}
+.opt-btn.wrong{background:var(--pink-bg);border-color:#D64545}
+.opt-btn.wrong .opt-letter{background:#D64545;color:#fff}
+.opt-btn.dim,.tf-btn.dim{opacity:.55}
+.opt-btn:disabled,.tf-btn:disabled{cursor:default;color:var(--ink)}
+.feedback-q{border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:15.5px}
+.feedback-q.ok{background:var(--green-bg)}
+.feedback-q.bad{background:var(--pink-bg)}
+.tf-row{border-top:1px dashed var(--line);padding:11px 0}
+.tf-row:first-of-type{border-top:none}
+.tf-text{margin:0 0 8px;font-size:16.5px}
+.tf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.tf-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:700;font-size:15.5px;min-width:104px}
+.tf-btn:not(:disabled):hover{border-color:var(--orange)}
+.tf-btn.right{background:var(--green-bg);border-color:var(--teal)}
+.tf-btn.wrong{background:var(--pink-bg);border-color:#D64545}
+.tf-hint{margin-top:6px}
+.essay-box{width:100%;font:inherit;font-size:16px;line-height:1.55;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;resize:vertical}
+.essay-self{margin-top:10px}
+.quiz-nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.chip-next{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip-next:disabled{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.jump-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.jump-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px}
+.jump-btn.right{background:var(--green-bg);border-color:var(--teal)}
+.jump-btn.wrong{background:var(--pink-bg);border-color:#D64545}
+.jump-btn.doing{background:var(--amber-bg)}
+.jump-btn.current{outline:3px solid var(--orange);outline-offset:1px}
+button:focus-visible,.essay-box:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+@media(max-width:560px){.subj-icon{width:46px;height:46px;flex-basis:46px;font-size:24px}.lesson{padding:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<span class="badge">LỚP 6 • HỌC KỲ 1 • KẾT NỐI TRI THỨC</span>
+<h1>Học theo <span>từng câu hỏi</span></h1>
+<p>Mỗi bài được chia thành các câu hỏi ngắn — mỗi câu chỉ hỏi <b>một ý</b>. Bé hãy <b>trả lời thành tiếng trước</b>, rồi mới bấm “Xem đáp án” để kiểm tra nhé!</p>
+<div class="howto">⭐ <b>Học trước 4 môn:</b> Công nghệ (Bài 1–5) • KHTN (Bài 18, 19, 20, 22, 23, 25) • Địa lí (Bài mở đầu – Bài 17) theo vở của bé, và <b>Tin học: trắc nghiệm 61 câu</b> từ trang ôn tập của giáo viên. Cuối mỗi bài có thêm 1–2 câu <b>Vận dụng</b> để bé tập suy nghĩ. Các môn còn lại học tiếp phía sau, cùng dạng câu hỏi này.</div>
+<div class="small">Tiến độ (chỉ tính trong lúc đang mở trang):</div>
+<div class="progress"><i id="progBar"></i></div><div class="small" id="progText">Đã học xong 0 / 11 môn</div>
+</div>
+<nav class="nav"><div class="nav-scroll" id="navScroll"></div></nav>
+<main id="main"></main>
+<footer><p><b>Cách học hiệu quả:</b> Học từng bài một → trả lời hết các câu trong bài → câu nào sai thì đọc lại đáp án và trả lời lại sau 10 phút. Mỗi ngày học 1–2 bài là vừa sức. Chúc bé thi tốt! 🌟</p><p>Nội dung Công nghệ, KHTN, Địa lí bám sát vở của bé (58 trang đã đối chiếu). Các môn khác theo chương trình Kết nối tri thức lớp 6 HK1.</p></footer>
+</div>
+<script>
+var DATA=[
+{id:"congnghe",icon:"🏠",name:"Công nghệ",hot:true,sub:"Bài 1–5 — đúng theo vở của bé",lessons:[
+{t:"Bài 1. Khái quát về nhà ở",c:"",q:[
+["Nhà ở có vai trò gì đối với con người?","Nhà ở là nơi trú ngụ, bảo vệ con người tránh khỏi ảnh hưởng xấu của thiên nhiên và môi trường (nắng, mưa, gió, bão…)."],
+["Ngoài trú ngụ, nhà ở còn đáp ứng nhu cầu gì?","Nhà ở đáp ứng nhu cầu sinh hoạt hằng ngày: ăn uống, nghỉ ngơi, học tập, vệ sinh, và là nơi gắn kết các thành viên trong gia đình."],
+["Móng nhà có nhiệm vụ gì?","Móng là phần dưới cùng, chịu toàn bộ trọng lượng của ngôi nhà, giúp nhà đứng vững."],
+["Cột nhà có nhiệm vụ gì?","Cột chịu lực, nâng đỡ sàn và mái của ngôi nhà."],
+["Sàn nhà có nhiệm vụ gì?","Sàn phân chia nhà thành các tầng, là mặt phẳng để đi lại và sinh hoạt."],
+["Khung (dầm) nhà có nhiệm vụ gì?","Khung liên kết các bộ phận với nhau và chịu lực cho ngôi nhà."],
+["Tường nhà có nhiệm vụ gì?","Tường bao quanh, ngăn cách các khu vực, bảo vệ nhà, cách nhiệt và cách âm."],
+["Mái nhà có nhiệm vụ gì?","Mái che phủ phía trên ngôi nhà, chống nắng và mưa."],
+["Cửa đi và cửa sổ khác nhau thế nào?","Cửa đi dùng để ra vào; cửa sổ dùng để lấy ánh sáng và gió."],
+["Nhà ở gồm những bộ phận chính nào? (7 bộ phận)","Móng, cột, sàn, khung, tường, mái, cửa."],
+["Nhà ở có những khu vực chính nào? (5 khu vực)","Khu vực sinh hoạt chung, khu vực nghỉ ngơi, khu vực thờ cúng, khu vực nấu ăn, khu vực tắm giặt – vệ sinh."],
+["Kể tên các kiểu nhà ở thành thị.","Nhà liền kề (nhà ống), nhà biệt thự, nhà chung cư."],
+["Nhà sàn, nhà rông, nhà nổi là nhà đặc trưng ở đâu?","Nhà sàn ở miền núi, nhà rông ở Tây Nguyên, nhà nổi/nhà bè ở vùng sông nước miền Tây.",1],
+["Vận dụng: Nhà của em thuộc kiểu kiến trúc nào? Vì sao em biết?","Bé tự trả lời theo nhà mình, ví dụ: nhà liền kề ở thành thị vì nhà xây sát nhau, nhiều tầng, mặt tiền hẹp.",1]]},
+{t:"Bài 2. Xây dựng nhà ở",c:"",q:[
+["Vật liệu tự nhiên là gì? Cho ví dụ.","Là vật liệu có sẵn trong thiên nhiên: gỗ, tre, đá, cát, sỏi, đất sét…"],
+["Vật liệu nhân tạo là gì? Cho ví dụ.","Là vật liệu do con người chế tạo: xi măng, gạch nung, kính, thép, sơn, gạch men…"],
+["Xây dựng nhà ở gồm mấy bước chính?","Gồm 3 bước: 1) Thiết kế → 2) Thi công thô → 3) Hoàn thiện."],
+["Bước thiết kế làm những việc gì?","Vẽ bản vẽ ngôi nhà và tính toán chi phí xây dựng."],
+["Bước thi công thô làm những việc gì?","Làm móng, dựng cột, khung, sàn, tường, mái — tạo 'bộ xương' của ngôi nhà."],
+["Bước hoàn thiện làm những việc gì?","Trát tường, sơn, lát nền, lắp cửa, lắp thiết bị điện – nước."],
+["Vận dụng: Lát gạch men nền nhà thuộc bước nào?","Thuộc bước hoàn thiện.",1]]},
+{t:"Bài 3. Ngôi nhà thông minh",c:"",q:[
+["Ngôi nhà thông minh có đặc điểm gì về tiện ích?","Thiết bị được điều khiển bằng điện thoại/giọng nói, tự bật – tắt theo hẹn giờ hoặc cảm biến (đèn, điều hoà, rèm cửa…)."],
+["Ngôi nhà thông minh đảm bảo an ninh, an toàn bằng cách nào?","Có camera giám sát, khoá cửa thông minh, cảm biến báo cháy, báo rò rỉ gas, chuông cửa có hình."],
+["Ngôi nhà thông minh tiết kiệm năng lượng bằng cách nào?","Đèn tự tắt khi không có người, tận dụng ánh sáng và gió tự nhiên, dùng thiết bị tiết kiệm điện."],
+["Vì sao phải đổi mật khẩu mặc định của camera?","Vì mật khẩu mặc định ai cũng biết, người lạ có thể đăng nhập xem trộm hình ảnh trong nhà. Phải đổi ngay thành mật khẩu riêng, khó đoán."],
+["Vận dụng: Nhà em có thiết bị thông minh nào? Nó giúp ích gì?","Bé tự kể, ví dụ: camera giúp bố mẹ quan sát nhà từ xa; bóng đèn cảm biến tự sáng khi có người đi qua.",1]]},
+{t:"Bài 4. Thực phẩm và dinh dưỡng",c:"",q:[
+["Có mấy nhóm chất dinh dưỡng chính? Kể tên.","Có 5 nhóm: chất tinh bột (đường bột), chất đạm, chất béo, vitamin, chất khoáng."],
+["Chất tinh bột có vai trò gì? Có nhiều trong thực phẩm nào?","Cung cấp năng lượng chính cho cơ thể. Có nhiều trong cơm, bánh mì, khoai, ngô, mì."],
+["Chất đạm có vai trò gì? Có nhiều trong thực phẩm nào?","Xây dựng cơ thể, giúp cơ thể lớn lên. Có nhiều trong thịt, cá, trứng, sữa, đậu."],
+["Chất béo có vai trò gì?","Dự trữ năng lượng và giữ ấm cho cơ thể. Có trong dầu, mỡ, bơ, lạc, vừng."],
+["Vitamin có vai trò gì? Có nhiều ở đâu?","Tăng sức đề kháng, giúp cơ thể khoẻ mạnh. Có nhiều trong rau xanh và trái cây."],
+["Chất khoáng có vai trò gì? Cho ví dụ.","Giúp xương chắc khoẻ, tạo máu… Ví dụ: canxi trong sữa, sắt trong thịt cá, i-ốt trong muối."],
+["Mỗi ngày nên ăn mấy bữa? Các bữa cách nhau bao lâu?","Ăn 3 bữa chính mỗi ngày, các bữa cách nhau khoảng 4–5 giờ, ăn đúng giờ."],
+["Mỗi ngày nên uống bao nhiêu nước?","Khoảng 1,5 – 2 lít nước mỗi ngày."],
+["Vận dụng: Bữa sáng của em hôm nay có những nhóm chất nào?","Bé tự kể món đã ăn và chỉ ra nhóm chất, ví dụ: phở có tinh bột (bánh phở) + đạm (thịt bò) + vitamin (rau thơm).",1]]},
+{t:"Bài 5. Bảo quản và chế biến thực phẩm",c:"",q:[
+["Bảo quản bằng làm lạnh giữ ở nhiệt độ nào, được bao lâu?","Ngăn mát tủ lạnh: 1°C – 7°C, giữ thực phẩm khoảng 3 – 7 ngày."],
+["Bảo quản bằng đông lạnh giữ ở nhiệt độ nào?","Ngăn đá: dưới 0°C, giữ thực phẩm được lâu hơn (vài tuần đến vài tháng)."],
+["Ngoài tủ lạnh, còn cách bảo quản nào khác?","Phơi khô/sấy khô, ướp muối, ngâm đường, đóng hộp…"],
+["Phương pháp luộc là gì? Ưu điểm và hạn chế?","Luộc là nấu chín trong nước sôi. Ưu: dễ làm, món mềm, ít dầu mỡ. Hạn chế: một phần chất dinh dưỡng tan vào nước luộc."],
+["Phương pháp kho là gì? Ưu điểm và hạn chế?","Kho là nấu lâu với ít nước và gia vị. Ưu: món đậm đà, thơm ngon. Hạn chế: mất nhiều thời gian."],
+["Phương pháp nướng là gì? Ưu điểm và hạn chế?","Nướng là làm chín bằng lửa/lò nướng, không dùng nước. Ưu: món thơm ngon. Hạn chế: dễ cháy, phần cháy không tốt cho sức khoẻ."],
+["Phương pháp rán là gì? Ưu điểm và hạn chế?","Rán là làm chín trong dầu, mỡ nóng. Ưu: món giòn, béo, ngon. Hạn chế: nhiều dầu mỡ, ăn nhiều không tốt; dầu nóng dễ gây bỏng."],
+["Kể tên các phương pháp chế biến không dùng nhiệt.","Trộn (làm nộm/gỏi), muối chua (dưa muối, cà muối), ướp gia vị."],
+["Vận dụng: Thịt tươi mua về chưa nấu ngay thì bảo quản ở ngăn nào nếu mai mới nấu? Nếu tuần sau mới nấu?","Mai nấu: ngăn mát (1–7°C). Tuần sau mới nấu: ngăn đá đông lạnh (dưới 0°C).",1]]}
+]},
+{id:"khtn",icon:"🔬",name:"KHTN",hot:true,sub:"Bài 12–25 — đủ các bài HK1 (Bài 18–20, 22, 23, 25 theo vở của bé)",lessons:[
+{t:"Bài 12. Một số vật liệu",c:"teal",q:[
+["Mô hình 3R có nghĩa là gì?","Giảm thiểu, tái chế, tái sử dụng. 3R: Reduce - Reuse - Recycle."],
+["Vật liệu là gì?","Con người dùng vật liệu để tạo ra các vật dụng (ví dụ: đá, gỗ là vật liệu tự nhiên; thủy tinh, nhựa do con người chế tạo). Theo vở Bài 12: con người dùng vật liệu để tạo ra các vật dụng. Vật liệu tự nhiên: đá, gỗ, đất…; vật liệu do con người chế tạo: thủy tinh, nhựa, gốm sứ, kim loại…"],
+["Vật liệu nào sau đây dẫn điện tốt, thường dùng làm dây điện?","Đồng."],
+["Vì sao vỏ dây điện thường làm bằng nhựa?","Vì nhựa cách điện, an toàn. Nhựa cách điện nên bọc ngoài dây điện để an toàn."],
+["Tính chất nổi bật của cao su là gì?","Đàn hồi. Cao su đàn hồi: kéo dãn rồi trở lại hình dạng cũ."],
+["Thủy tinh được dùng làm cửa sổ chủ yếu vì tính chất nào?","Trong suốt. Thủy tinh trong suốt nên dùng làm cửa sổ, cốc, chai."],
+["Vật liệu nào khó phân hủy, cần hạn chế dùng đồ dùng một lần?","Nhựa."],
+["Gỗ thường được dùng để làm gì?","Bàn ghế, giấy. Gỗ nhẹ, dễ chế tác nên làm bàn ghế, giấy."],
+["Hành động nào sau đây giúp dùng vật liệu tiết kiệm, bảo vệ môi trường?","Tái sử dụng và tái chế theo mô hình 3R. Tái sử dụng và tái chế (3R) giúp tiết kiệm vật liệu và bảo vệ môi trường."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 13. Một số nguyên liệu",c:"teal",q:[
+["Nguyên liệu là gì?","Chất hoặc hỗn hợp được con người lấy từ tự nhiên hoặc tạo ra, dùng làm đầu vào để chế biến thành vật liệu hoặc sản phẩm khác (ví dụ: đá vôi, quặng sắt, dầu mỏ). Nguyên liệu là chất hoặc hỗn hợp được con người lấy từ tự nhiên hoặc tạo ra, dùng làm đầu vào để chế biến thành vật liệu hoặc sản phẩm khác, ví dụ đá vôi, quặng sắt, dầu mỏ."],
+["Đâu là nguyên liệu để luyện gang, thép?","Quặng sắt. Quặng sắt là nguyên liệu luyện gang, thép vì trong quặng có chứa sắt."],
+["Đá vôi là nguyên liệu chính để sản xuất gì?","Xi măng. Đá vôi nung nóng rồi nghiền sẽ thành xi măng, dùng để xây nhà."],
+["Cát là nguyên liệu chính để làm gì?","Làm thủy tinh. Cát nung chảy ở nhiệt độ cao sẽ thành thủy tinh, dùng làm cốc, cửa kính."],
+["Vì sao phải sử dụng nguyên liệu tiết kiệm?","Vì nhiều nguyên liệu không tái tạo, dùng nhiều sẽ cạn kiệt. Nhiều nguyên liệu như quặng, dầu mỏ không tái tạo được, khai thác nhiều sẽ cạn kiệt và phá môi trường."],
+["Khai thác nguyên liệu bừa bãi gây hại gì?","Làm cạn kiệt tài nguyên và phá hoại môi trường sống. Khai thác bừa bãi lấy đi tài nguyên và phá rừng, phá đất, làm mất nơi sống của sinh vật."],
+["Nhà máy dùng gỗ rừng trồng thay vì gỗ rừng tự nhiên. Việc này tốt vì sao?","Vì rừng trồng trồng lại được, giúp giữ rừng tự nhiên. Rừng trồng chặt rồi trồng lại được, nên dùng gỗ rừng trồng giúp giữ rừng tự nhiên không bị phá."],
+["Đâu KHÔNG phải là nguyên liệu?","Chiếc áo đã may xong. Chiếc áo đã may xong là sản phẩm, không còn là nguyên liệu nữa; quặng đồng, mủ cao su, cây mía đều là nguyên liệu để sản xuất."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 14. Một số nhiên liệu",c:"teal",q:[
+["Nhiên liệu là gì?","Chất khi cháy tỏa ra năng lượng, chủ yếu là nhiệt. Nhiên liệu là chất khi cháy sẽ tỏa ra năng lượng, chủ yếu là nhiệt, ví dụ than, xăng, gas cháy đều tỏa nhiệt để đun nấu, chạy máy."],
+["Đâu là nhiên liệu rắn?","Than, củi. Nhiên liệu rắn là nhiên liệu ở thể rắn, ví dụ than, củi."],
+["Đâu là nhiên liệu lỏng?","Xăng. Nhiên liệu lỏng là nhiên liệu ở thể lỏng, ví dụ xăng, dầu hỏa."],
+["Đâu là nhiên liệu khí?","Khí biogas. Nhiên liệu khí là nhiên liệu ở thể khí, ví dụ khí gas, khí biogas."],
+["Nhiên liệu hóa thạch là gì?","Nhiên liệu hình thành từ xác sinh vật bị vùi lấp hàng triệu năm. Nhiên liệu hóa thạch hình thành từ xác sinh vật bị vùi lấp và biến đổi trong hàng triệu năm, ví dụ than đá, dầu mỏ, khí thiên nhiên."],
+["Vì sao nói than đá, dầu mỏ là nhiên liệu không tái tạo?","Vì chúng hình thành rất lâu, dùng hết thì không có lại ngay. Than đá, dầu mỏ cần hàng triệu năm mới hình thành, nên con người dùng hết thì không có lại ngay được."],
+["Đốt nhiều nhiên liệu hóa thạch gây hại gì?","Thải khí gây ô nhiễm không khí và làm Trái Đất nóng lên. Đốt than, dầu thải ra khí gây ô nhiễm không khí và làm Trái Đất nóng lên dần."],
+["Đun nấu xong, em cần làm gì với bếp gas?","Khóa van gas để tránh rò rỉ gây cháy nổ. Gas rò rỉ gặp lửa có thể gây cháy nổ, nên dùng bếp gas xong phải khóa van lại."],
+["Cách nào giúp tiết kiệm nhiên liệu khi đi học?","Đi bộ, đi xe đạp hoặc đi chung xe khi có thể. Đi bộ, đi xe đạp hoặc đi chung xe sẽ dùng ít xăng hơn, vừa tiết kiệm nhiên liệu vừa đỡ ô nhiễm."],
+["Nguồn năng lượng thay thế nào sau đây có thể tái tạo được?","Năng lượng mặt trời. Theo vở Bài 14 mục III: các nguồn năng lượng thay thế gồm thủy điện, gió, năng lượng mặt trời, thủy triều, năng lượng sinh học, địa nhiệt; chúng có thể tái tạo được và bảo vệ môi trường."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 15. Một số lương thực, thực phẩm",c:"teal",q:[
+["Lương thực là gì?","Thức ăn giàu tinh bột, dùng làm thức ăn chính hằng ngày. Lương thực là thức ăn giàu tinh bột, dùng làm thức ăn chính hằng ngày, ví dụ gạo, ngô, khoai, sắn."],
+["Đâu là lương thực?","Gạo. Gạo giàu tinh bột và là thức ăn chính hằng ngày nên gạo là lương thực; thịt, cá là thực phẩm, rau là thực phẩm bổ sung."],
+["Thực phẩm là gì?","Tên gọi chung các thức ăn cung cấp chất dinh dưỡng. Thực phẩm là tên gọi chung các thức ăn cung cấp chất dinh dưỡng cho cơ thể, ví dụ thịt, cá, trứng, rau, quả."],
+["Chất đạm có nhiều trong thức ăn nào?","Thịt, cá, trứng, sữa, đậu. Chất đạm có nhiều trong thịt, cá, trứng, sữa, đậu và giúp cơ thể lớn lên, khỏe mạnh."],
+["Chất bột đường có nhiều trong thức ăn nào?","Gạo, ngô, khoai, bánh mì. Chất bột đường có nhiều trong gạo, ngô, khoai, bánh mì và cho cơ thể năng lượng hoạt động."],
+["Vitamin và chất khoáng có nhiều trong thức ăn nào?","Rau, quả tươi. Rau, quả tươi có nhiều vitamin và chất khoáng, giúp cơ thể khỏe mạnh và chống bệnh tật."],
+["Vì sao cần ăn đủ các nhóm chất dinh dưỡng?","Vì mỗi nhóm chất có vai trò riêng, thiếu chất sẽ yếu đi. Mỗi nhóm chất có vai trò riêng: bột đường cho năng lượng, đạm giúp lớn lên, vitamin giúp chống bệnh, nên thiếu chất nào cơ thể cũng yếu đi."],
+["Bạn chỉ ăn thịt, không ăn rau quả. Điều này chưa tốt vì sao?","Vì thiếu rau quả thì thiếu vitamin và chất xơ, dễ mệt. Rau quả cung cấp vitamin và chất xơ giúp tiêu hóa tốt, nên không ăn rau quả sẽ thiếu chất và dễ táo bón, mệt mỏi."],
+["Để chọn thực phẩm an toàn, em cần làm gì?","Chọn đồ tươi, còn hạn dùng, rửa sạch trước khi ăn. Thực phẩm an toàn là đồ tươi, còn hạn dùng, rõ nguồn gốc và rửa sạch trước khi ăn, vì đồ bẩn, hết hạn dễ gây đau bụng, ngộ độc."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 16. Hỗn hợp các chất",c:"teal",q:[
+["Hỗn hợp là gì?","Hai hay nhiều chất trộn lẫn, mỗi chất giữ tính chất riêng. Hỗn hợp là hai hay nhiều chất trộn lẫn với nhau, mỗi chất vẫn giữ tính chất riêng, ví dụ nước muối gồm muối và nước."],
+["Đâu là hỗn hợp?","Nước muối. Nước muối gồm muối tan trong nước nên là hỗn hợp; nước cất, sắt nguyên chất, khí oxygen tinh khiết chỉ là một chất."],
+["Hỗn hợp đồng nhất là gì?","Hỗn hợp trộn đều, không nhìn rõ từng chất riêng. Hỗn hợp đồng nhất là hỗn hợp trộn đều, không nhìn rõ từng chất riêng, ví dụ nước đường đã khuấy tan."],
+["Đâu là hỗn hợp đồng nhất?","Nước đường đã khuấy tan. Nước đường đã khuấy tan thì đường tan đều trong nước, không nhìn rõ đường nữa nên là hỗn hợp đồng nhất."],
+["Đâu là hỗn hợp không đồng nhất?","Nước pha dầu ăn. Nước pha dầu nhìn rõ lớp dầu riêng, lớp nước riêng nên là hỗn hợp không đồng nhất."],
+["Trong nước muối, chất tan và dung môi là gì?","Muối là chất tan, nước là dung môi hòa tan muối. Trong nước muối, muối tan ra nên muối là chất tan, nước là dung môi hòa tan muối."],
+["Không khí là hỗn hợp vì sao?","Vì không khí gồm nhiều khí trộn lẫn: nitrogen, oxygen. Không khí gồm nhiều khí trộn lẫn với nhau, chủ yếu là nitrogen và oxygen, nên không khí là một hỗn hợp."],
+["Khuấy muối vào nước, muối tan hết, không nhìn thấy muối nữa. Đây là gì?","Hỗn hợp đồng nhất, còn gọi là dung dịch nước muối. Muối tan hết trong nước, không nhìn thấy muối nữa nên đây là hỗn hợp đồng nhất, còn gọi là dung dịch nước muối."],
+["Vì sao nói các chất trong hỗn hợp vẫn giữ tính chất riêng?","Vì mỗi chất vẫn giữ tính chất riêng, ví dụ muối vẫn mặn. Mỗi chất trong hỗn hợp vẫn giữ tính chất riêng của nó, ví dụ muối trong nước muối vẫn mặn."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 17. Tách chất khỏi hỗn hợp",c:"teal",q:[
+["Để tách cát khỏi nước, dùng cách nào?","Lọc qua giấy lọc. Cát không tan trong nước nên lọc qua giấy lọc sẽ giữ cát lại, chỉ cho nước chảy qua."],
+["Vì sao lọc tách được cát khỏi nước?","Vì giấy lọc giữ cát lại, chỉ cho nước chảy qua. Giấy lọc có lỗ rất nhỏ, chỉ cho nước chảy qua và giữ cát lại trên giấy."],
+["Cô cạn là cách làm gì?","Đun nóng cho chất lỏng bay hơi, còn lại chất tan. Cô cạn là đun nóng cho chất lỏng bay hơi, còn lại chất tan, ví dụ cô cạn nước muối thì nước bay hơi, muối ở lại."],
+["Muốn lấy muối từ nước muối, dùng cách nào?","Cô cạn bằng cách đun nóng. Muối tan trong nước nên không lọc được, phải cô cạn: đun nóng cho nước bay hơi, muối ở lại."],
+["Lắng là cách làm gì?","Để yên cho chất rắn nặng hơn lắng xuống đáy, rồi gạn lấy phần chất lỏng phía trên. Lắng là để yên cho chất rắn nặng hơn lắng xuống đáy, rồi gạn lấy phần chất lỏng phía trên."],
+["Tách dầu khỏi nước có thể dùng cách nào?","Để yên cho dầu nổi lên rồi gạn lấy lớp dầu. Dầu nhẹ hơn nước và không tan trong nước nên để yên dầu sẽ nổi lên trên, gạn lấy lớp dầu là tách được."],
+["Nước sông lẫn bùn đất, muốn có nước trong, em làm gì trước?","Để lắng rồi lọc qua vải hoặc giấy lọc. Để lắng rồi lọc sẽ giữ bùn đất lại, cho nước trong chảy qua, nên đây là bước làm trong nước đầu tiên."],
+["Khi cô cạn nước muối, điều gì xảy ra?","Nước bay hơi, muối ở lại trong bát. Khi đun nóng nước muối, nước bay hơi đi còn muối không bay hơi nên muối ở lại trong bát."],
+["Chọn cách tách phù hợp dựa vào đâu?","Dựa vào tính chất khác nhau của các chất. Mỗi cách tách dựa vào một tính chất khác nhau: chất rắn không tan thì lọc, chất tan thì cô cạn, hai chất lỏng không tan vào nhau thì chiết."],
+["Phương pháp chiết dùng để tách hỗn hợp nào?","Các chất lỏng không tan vào nhau, ví dụ dầu ăn và nước. Theo SGK Bài 17: chiết dùng phễu chiết, bình chiết để tách các chất lỏng không tan vào nhau, ví dụ tách dầu ăn khỏi nước."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 18. Tế bào — đơn vị cơ bản của sự sống",c:"teal",q:[
+["Mọi cơ thể sống được cấu tạo từ đâu?","Từ tế bào. Tế bào là đơn vị cơ bản của sự sống."],
+["Vì sao muốn quan sát tế bào phải dùng kính hiển vi?","Vì tế bào có kích thước rất nhỏ, mắt thường không nhìn thấy được."],
+["Tế bào gồm 3 thành phần chính nào?","Màng tế bào, chất tế bào, nhân tế bào."],
+["Tế bào có hình dạng như thế nào?","Rất đa dạng: hình cầu, hình đĩa, hình sợi, hình sao… tuỳ theo chức năng của tế bào."],
+["Vận dụng: Vì sao nói tế bào là đơn vị cơ bản của sự sống?","Vì mọi cơ thể sống đều cấu tạo từ tế bào và mọi hoạt động sống đều diễn ra trong tế bào.",1]]},
+{t:"Bài 19. Cấu tạo tế bào nhân sơ và nhân thực",c:"teal",q:[
+["Tế bào nhân sơ có đặc điểm gì?","Kích thước nhỏ, chưa có nhân hoàn chỉnh (chưa có màng nhân). Ví dụ: tế bào vi khuẩn."],
+["Tế bào nhân thực có đặc điểm gì?","Có nhân hoàn chỉnh, có màng nhân bao bọc. Ví dụ: tế bào thực vật, động vật, nấm."],
+["Màng tế bào làm nhiệm vụ gì?","Bảo vệ tế bào và trao đổi chất với môi trường."],
+["Chất tế bào là nơi diễn ra điều gì?","Là nơi diễn ra các hoạt động sống của tế bào."],
+["Nhân tế bào làm nhiệm vụ gì?","Điều khiển mọi hoạt động sống của tế bào."],
+["Tế bào thực vật có thêm bộ phận nào mà tế bào động vật không có?","Thành tế bào và lục lạp (lục lạp giúp cây quang hợp)."],
+["Vận dụng: Vi khuẩn thuộc tế bào nhân sơ hay nhân thực? Vì sao?","Nhân sơ, vì vi khuẩn chưa có nhân hoàn chỉnh, chưa có màng nhân.",1]]},
+{t:"Bài 20. Sự lớn lên và sinh sản của tế bào",c:"teal",q:[
+["Tế bào lớn lên bằng cách nào?","Nhờ trao đổi chất: tế bào lấy chất dinh dưỡng và tăng dần kích thước."],
+["Khi tế bào lớn tới kích thước nhất định thì điều gì xảy ra?","Tế bào sinh sản (phân chia): từ 1 tế bào mẹ tạo thành 2 tế bào con."],
+["Sự phân chia tế bào có ý nghĩa gì?","Giúp cơ thể lớn lên, thay thế tế bào già và tế bào chết, làm lành vết thương."],
+["Từ 1 tế bào, sau 1 lần phân chia được mấy tế bào? Sau 2 lần? Sau 3 lần?","Sau 1 lần: 2 tế bào. Sau 2 lần: 4 tế bào. Sau 3 lần: 8 tế bào (cứ nhân đôi sau mỗi lần)."],
+["Vận dụng: Vì sao vết thương nhỏ trên da sau vài ngày lại lành?","Vì tế bào ở vùng bị thương phân chia, tạo tế bào mới thay thế tế bào bị tổn thương.",1]]},
+{t:"Bài 21. Thực hành: Quan sát tế bào",c:"teal",q:[
+["Quan sát tế bào cần dụng cụ chính nào?","Kính hiển vi. Tế bào rất nhỏ, mắt thường không nhìn thấy được nên phải dùng kính hiển vi phóng to lên mới quan sát được."],
+["Mẫu thực vật thường dùng để quan sát tế bào là gì?","Biểu bì hành tây, lớp màng mỏng của củ hành. Biểu bì hành tây là lớp màng mỏng bóc từ củ hành, tế bào xếp sát nhau nên dễ quan sát dưới kính hiển vi."],
+["Mẫu động vật thường dùng là tế bào nào?","Tế bào niêm mạc miệng (mặt trong má). Tế bào niêm mạc miệng lấy nhẹ ở mặt trong má, dễ lấy và an toàn khi thực hành."],
+["Khi đậy lamen, cần làm thế nào?","Đặt nghiêng từ từ để tránh bọt khí lọt vào. Đặt lamen nghiêng từ từ giúp không khí thoát ra ngoài, tránh bọt khí lọt vào làm mờ hình ảnh quan sát."],
+["Quan sát bằng kính hiển vi nên bắt đầu từ vật kính nào?","Vật kính có độ phóng đại nhỏ nhất rồi tăng dần. Bắt đầu từ vật kính nhỏ nhất để tìm mẫu dễ dàng, sau đó tăng dần độ phóng đại để nhìn rõ hơn."],
+["Tế bào biểu bì hành tây có hình dạng thế nào?","Hình đa giác xếp sát nhau như tổ ong. Tế bào biểu bì hành tây có hình đa giác xếp sát nhau như tổ ong khi nhìn dưới kính hiển vi."],
+["Phân biệt tế bào thực vật và động vật khi quan sát, dựa vào đâu?","Dựa vào thành tế bào: thực vật có, động vật không. Tế bào thực vật có thành tế bào cứng bao ngoài, còn tế bào động vật không có thành tế bào, đó là điểm phân biệt rõ nhất."],
+["Sau khi thực hành xong, em cần làm gì?","Rửa tay sạch, dọn dụng cụ, báo thầy cô nếu kính vỡ. Sau thực hành phải rửa tay sạch, dọn dẹp dụng cụ và báo thầy cô nếu lam kính vỡ, vì lam kính vỡ dễ làm đứt tay."],
+["Vì sao khi quan sát phải điều chỉnh ốc to, ốc nhỏ?","Để lấy nét cho hình ảnh rõ ràng. Ốc to và ốc nhỏ dùng để điều chỉnh khoảng cách, lấy nét cho hình ảnh rõ ràng khi quan sát."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 22. Cơ thể sinh vật",c:"teal",q:[
+["Vật sống khác vật không sống ở điểm nào?","Vật sống có các quá trình sống; vật không sống thì không có."],
+["Kể tên 6 quá trình sống của cơ thể sinh vật.","Hô hấp; trao đổi chất và chuyển hoá năng lượng; sinh trưởng và phát triển; vận động; cảm ứng; sinh sản."],
+["Trao đổi chất là gì?","Là quá trình cơ thể lấy thức ăn, nước, ôxi vào và thải chất cặn bã ra ngoài."],
+["Sinh trưởng là gì?","Là sự tăng kích thước của cơ thể (lớn lên)."],
+["Cây có vận động không? Cho ví dụ.","Có. Ví dụ: lá cây xấu hổ khép lại khi chạm vào, hoa nở và khép theo ánh sáng."],
+["Cơ thể đơn bào là gì? Cho ví dụ.","Là cơ thể chỉ gồm 1 tế bào, 1 tế bào làm mọi việc. Ví dụ: vi khuẩn, trùng roi."],
+["Cơ thể đa bào là gì? Cho ví dụ.","Là cơ thể gồm nhiều tế bào. Ví dụ: cây phượng, con mèo, con người."],
+["Vận dụng: Hòn đá có phải vật sống không? Vì sao?","Không, vì hòn đá không trao đổi chất, không sinh trưởng, không sinh sản.",1]]},
+{t:"Bài 23. Tổ chức cơ thể đa bào",c:"teal",q:[
+["Các cấp tổ chức của cơ thể đa bào theo thứ tự từ nhỏ đến lớn là gì?","Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể."],
+["Mô là gì? Cho ví dụ.","Mô là nhóm tế bào giống nhau cùng thực hiện một nhiệm vụ. Ví dụ: mô cơ, mô thần kinh, mô biểu bì."],
+["Cơ quan là gì? Cho ví dụ.","Cơ quan do nhiều mô kết hợp lại, đảm nhiệm một chức năng. Ví dụ: tim, phổi, lá, rễ."],
+["Hệ cơ quan là gì? Cho ví dụ.","Hệ cơ quan gồm nhiều cơ quan phối hợp cùng làm một chức năng. Ví dụ: hệ tiêu hoá, hệ tuần hoàn."],
+["Kể tên một số hệ cơ quan ở người.","Hệ vận động, hệ tiêu hoá, hệ tuần hoàn, hệ hô hấp, hệ thần kinh, hệ bài tiết, hệ sinh sản."],
+["Cơ thể người trưởng thành có bao nhiêu xương?","206 xương (thuộc hệ vận động)."],
+["Ở thực vật có những hệ cơ quan nào?","Hệ rễ và hệ chồi (thân, lá, hoa)."],
+["Vận dụng: Tim thuộc cấp tổ chức nào? Thuộc hệ cơ quan nào?","Tim là cơ quan, thuộc hệ tuần hoàn.",1]]},
+{t:"Bài 24. Thực hành: Quan sát cơ thể đơn bào và đa bào",c:"teal",q:[
+["Cơ thể đơn bào là gì?","Cơ thể chỉ gồm một tế bào duy nhất. Cơ thể đơn bào chỉ gồm một tế bào duy nhất nhưng vẫn thực hiện được mọi chức năng sống."],
+["Đâu là sinh vật đơn bào?","Trùng giày. Trùng giày chỉ gồm một tế bào, còn cây lúa, con gà, con người đều gồm nhiều tế bào."],
+["Cơ thể đa bào là gì?","Cơ thể gồm nhiều tế bào phối hợp với nhau. Cơ thể đa bào gồm nhiều tế bào phối hợp với nhau, mỗi tế bào làm một phần việc của cơ thể."],
+["Đâu là sinh vật đa bào?","Cây ngô. Cây ngô gồm nhiều tế bào phối hợp nên là sinh vật đa bào; vi khuẩn, trùng roi, trùng giày chỉ có một tế bào."],
+["Trùng giày di chuyển bằng gì?","Bằng lông bơi rung động quanh cơ thể. Trùng giày bơi bằng lông bơi rung động quanh cơ thể, đẩy cơ thể di chuyển trong nước."],
+["Vì sao trùng giày được gọi là đơn bào?","Vì nó chỉ có một tế bào nhưng vẫn sống, ăn, di chuyển được. Trùng giày chỉ có một tế bào nhưng tế bào đó vẫn tự sống, lấy thức ăn và di chuyển được."],
+["Cơ thể đa bào khác đơn bào ở điểm nào?","Đa bào có nhiều loại tế bào, mỗi loại một nhiệm vụ. Cơ thể đa bào có nhiều loại tế bào, mỗi loại làm một nhiệm vụ riêng, còn đơn bào chỉ có một tế bào làm mọi việc."],
+["Quan sát trùng giày, em lấy mẫu ở đâu?","Nước ao, hồ có váng xanh hoặc rơm rạ ngâm. Trùng giày sống trong nước ao, hồ có váng xanh hoặc rơm rạ ngâm, nên lấy mẫu nước đó để quan sát."],
+["Khi quan sát mẫu nước ao, em cần chú ý an toàn gì?","Không uống mẫu nước, rửa tay sạch sau khi làm xong. Mẫu nước ao có thể chứa vi khuẩn gây bệnh, nên không được uống mẫu nước và phải rửa tay sạch sau khi làm xong."],
+["Vận dụng: Em hãy kể 1 ví dụ trong đời sống hằng ngày liên quan tới bài này và giải thích vì sao.","Bé tự kể ví dụ của mình và giải thích vì sao — không có đáp án duy nhất, miễn ví dụ đúng với nội dung bài học.",1]]},
+{t:"Bài 25. Phân loại sinh vật",c:"teal",q:[
+["Các bậc phân loại từ lớn đến nhỏ là gì?","Giới → Ngành → Lớp → Bộ → Họ → Chi → Giống → Loài."],
+["Bậc phân loại lớn nhất là gì? Nhỏ nhất là gì?","Lớn nhất: Giới. Nhỏ nhất: Loài."],
+["Hệ thống phân loại năm giới gồm những giới nào?","Giới Khởi sinh, giới Nguyên sinh, giới Nấm, giới Thực vật, giới Động vật."],
+["Tên khoa học của loài gồm mấy từ?","Gồm 2 từ: tên giống (viết hoa chữ cái đầu) và tên loài, viết in nghiêng."],
+["Vì sao cần phân loại sinh vật?","Để sắp xếp sinh vật vào các nhóm, giúp dễ nhận biết, nghiên cứu và thấy được mối quan hệ giữa các loài."],
+["Vận dụng: Con người thuộc giới nào trong năm giới?","Giới Động vật.",1]]}
+]},
+{id:"diali",icon:"🌍",name:"Địa lí",hot:true,sub:"Bài mở đầu – Bài 17 — đúng theo vở của bé",note:"📌 Vở của bé có tới Bài 17. <b>Bài 18–23 chưa có trong vở nên chưa xác minh</b> — học tới đâu đối chiếu vở tới đó nhé.",lessons:[
+{t:"Bài mở đầu + Bài 1. Kinh tuyến, vĩ tuyến",c:"blue",q:[
+["Học Địa lí để làm gì?","Để hiểu về Trái Đất, thiên nhiên và cuộc sống của con người ở các nơi trên thế giới."],
+["Kinh tuyến là gì?","Là đường nối cực Bắc với cực Nam trên bề mặt Trái Đất."],
+["Kinh tuyến gốc là kinh tuyến bao nhiêu độ, đi qua đâu?","Kinh tuyến gốc 0°, đi qua Luân Đôn (nước Anh)."],
+["Vĩ tuyến là gì?","Là vòng tròn trên bề mặt Trái Đất song song với Xích đạo."],
+["Vĩ tuyến gốc là đường nào?","Đường Xích đạo, là vĩ tuyến 0° và là vĩ tuyến dài nhất."],
+["Tọa độ địa lí của một điểm gồm những gì?","Gồm kinh độ và vĩ độ của điểm đó."]]},
+{t:"Bài 2. Bản đồ và phương hướng trên bản đồ",c:"blue",q:[
+["Bản đồ là gì?","Là hình vẽ thu nhỏ bề mặt Trái Đất lên mặt phẳng theo một tỉ lệ nhất định."],
+["Trên bản đồ, phía trên – dưới – phải – trái là hướng nào?","Trên: Bắc, dưới: Nam, phải: Đông, trái: Tây (theo quy ước khi không có mũi tên chỉ hướng Bắc)."],
+["Vận dụng: Nhà em ở phía bên trái trên bản đồ so với trường học. Vậy nhà ở hướng nào so với trường?","Hướng Tây.",1]]},
+{t:"Bài 3. Tỉ lệ bản đồ. Tính khoảng cách thực tế",c:"blue",q:[
+["Tỉ lệ bản đồ cho biết điều gì?","Cho biết mức độ thu nhỏ của bản đồ: khoảng cách trên bản đồ bằng bao nhiêu lần ngoài thực tế."],
+["Tỉ lệ số là gì? Cho ví dụ.","Là tỉ lệ viết dạng phân số, ví dụ 1 : 200 000 nghĩa là 1 cm trên bản đồ bằng 200 000 cm ngoài thực tế."],
+["Tỉ lệ thước là gì?","Là một thước kẻ đã chia sẵn, mỗi đoạn ghi số đo thực tế tương ứng."],
+["Nêu công thức tính khoảng cách thực tế.","Khoảng cách thực tế = Khoảng cách trên bản đồ × Mẫu số của tỉ lệ."],
+["Bản đồ tỉ lệ 1 : 200 000, đo được 3 cm. Thực tế là bao nhiêu?","3 × 200 000 = 600 000 cm = 6 km."],
+["Tỉ lệ bản đồ càng lớn thì bản đồ thế nào?","Tỉ lệ càng lớn, phạm vi thể hiện càng nhỏ nhưng càng chi tiết."],
+["Vận dụng: Bản đồ 1 : 500 000, đo được 4 cm. Ngoài thực tế là bao nhiêu km?","4 × 500 000 = 2 000 000 cm = 20 km.",1]]},
+{t:"Bài 4. Kí hiệu bản đồ + Bài 5. Lược đồ trí nhớ",c:"blue",q:[
+["Có mấy loại kí hiệu bản đồ? Kể tên.","Có 3 loại: kí hiệu điểm, kí hiệu đường, kí hiệu diện tích."],
+["Sông và đường giao thông dùng kí hiệu nào? Sân bay dùng kí hiệu nào?","Sông, đường giao thông: kí hiệu đường. Sân bay: kí hiệu điểm."],
+["Muốn hiểu kí hiệu trên bản đồ phải xem ở đâu?","Xem bảng chú giải của bản đồ."],
+["Nêu 6 bước đọc bản đồ.","1) Tên bản đồ → 2) Tỉ lệ → 3) Bảng chú giải → 4) Phương hướng → 5) Kinh vĩ tuyến → 6) Đọc nội dung cần tìm."],
+["Lược đồ trí nhớ là gì?","Là hình vẽ đường đi/khu vực do mình tự vẽ lại bằng trí nhớ, đúng phương hướng và vị trí tương đối, không cần đúng tỉ lệ tuyệt đối."]]},
+{t:"Bài 6. Trái Đất trong hệ Mặt Trời. Giờ trên Trái Đất",c:"blue",q:[
+["Hệ Mặt Trời có mấy hành tinh? Kể tên theo thứ tự từ Mặt Trời.","Có 8 hành tinh: Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương."],
+["Trái Đất là hành tinh thứ mấy tính từ Mặt Trời?","Hành tinh thứ 3."],
+["Bán kính Trái Đất khoảng bao nhiêu km?","Khoảng 6 378 km."],
+["Trái Đất được chia thành mấy múi giờ?","24 múi giờ."],
+["Việt Nam thuộc múi giờ số mấy?","Múi giờ số 7 (GMT+7)."],
+["Nêu công thức tính giờ trên Trái Đất.","Giờ nơi cần tìm = Giờ đã biết ± số múi giờ chênh lệch. Đi về phía Đông thì cộng (+), về phía Tây thì trừ (−)."],
+["Vận dụng: Hà Nội (múi 7) đang là 10 giờ. Luân Đôn (múi 0) là mấy giờ?","10 − 7 = 3 giờ cùng ngày.",1]]},
+{t:"Bài 7. Chuyển động tự quay quanh trục",c:"blue",q:[
+["Trái Đất tự quay quanh trục theo hướng nào?","Từ Tây sang Đông."],
+["Trục Trái Đất nghiêng bao nhiêu độ?","Nghiêng 66°33′ so với mặt phẳng quỹ đạo."],
+["Trái Đất quay hết 1 vòng quanh trục mất bao lâu?","24 giờ (1 ngày đêm)."],
+["Hệ quả chính của chuyển động tự quay là gì?","Có ngày và đêm luân phiên nhau; giờ khác nhau ở các địa điểm; vật chuyển động bị lệch hướng."],
+["Vì sao có ngày và đêm?","Vì Trái Đất hình cầu và tự quay: phần được Mặt Trời chiếu sáng là ngày, phần khuất là đêm, hai phần luân phiên nhau."]]},
+{t:"Bài 8. Chuyển động quanh Mặt Trời",c:"blue",q:[
+["Trái Đất quay quanh Mặt Trời mất bao lâu?","365 ngày 6 giờ."],
+["Vì sao có năm nhuận?","Mỗi năm dư 6 giờ, 4 năm dồn lại thành 1 ngày nên năm nhuận có 366 ngày."],
+["Chuyển động quanh Mặt Trời sinh ra hiện tượng gì?","Hiện tượng các mùa và ngày đêm dài ngắn khác nhau theo mùa, theo vĩ độ."],
+["Khi Bắc bán cầu là mùa hè thì Nam bán cầu là mùa gì?","Mùa đông (hai bán cầu có mùa ngược nhau)."],
+["Vận dụng: Vì sao tháng 12 ở Việt Nam mát lạnh nhưng ở Ô-xtrây-li-a (Nam bán cầu) lại nóng?","Vì hai bán cầu có mùa ngược nhau: tháng 12 Bắc bán cầu mùa đông, Nam bán cầu mùa hè.",1]]},
+{t:"Bài 9. La bàn và phương hướng ngoài thực địa",c:"blue",q:[
+["La bàn dùng để làm gì?","Để xác định phương hướng ngoài thực tế."],
+["Kim la bàn luôn chỉ hướng nào?","Kim nam châm của la bàn luôn chỉ hướng Bắc – Nam."],
+["Kể tên 8 hướng chính.","Bắc, Đông Bắc, Đông, Đông Nam, Nam, Tây Nam, Tây, Tây Bắc."]]},
+{t:"Bài 10. Cấu tạo Trái Đất. Các mảng kiến tạo",c:"blue",q:[
+["Trái Đất gồm mấy lớp? Kể tên.","Gồm 3 lớp: vỏ Trái Đất, lớp giữa (manti), nhân Trái Đất."],
+["Lớp nào mỏng nhất? Lớp nào ở trung tâm?","Vỏ Trái Đất mỏng nhất. Nhân ở trung tâm, rất nóng."],
+["Vỏ Trái Đất gồm mấy mảng kiến tạo lớn?","7 mảng lớn: Thái Bình Dương, Ấn Độ – Ô-xtrây-li-a, Âu – Á, Phi, Bắc Mĩ, Nam Mĩ, Nam Cực."],
+["Các mảng kiến tạo di chuyển như thế nào?","Di chuyển rất chậm: xô vào nhau, tách xa nhau hoặc trượt ngang nhau."]]},
+{t:"Bài 11. Nội sinh, ngoại sinh. Hiện tượng tạo núi",c:"blue",q:[
+["Quá trình nội sinh là gì?","Là quá trình xảy ra bên trong Trái Đất, làm nâng lên/hạ xuống bề mặt, tạo núi, núi lửa, động đất."],
+["Quá trình ngoại sinh là gì?","Là quá trình xảy ra bên ngoài (gió, nước, nhiệt độ…) phá huỷ, bào mòn và bồi tụ, làm bề mặt bằng phẳng hơn."],
+["Núi được tạo thành như thế nào?","Khi hai mảng kiến tạo xô vào nhau, đất đá bị dồn ép, uốn nếp và nâng lên thành núi."],
+["Vận dụng: Mưa gió bào mòn đỉnh núi là nội sinh hay ngoại sinh?","Ngoại sinh, vì năng lượng đến từ bên ngoài Trái Đất.",1]]},
+{t:"Bài 12. Núi lửa và động đất",c:"blue",q:[
+["Núi lửa là gì?","Là nơi mac-ma từ trong lòng đất phun lên bề mặt qua khe nứt của vỏ Trái Đất."],
+["Nêu tác hại của núi lửa.","Thiêu cháy, vùi lấp nhà cửa, ruộng vườn, làng mạc."],
+["Nêu lợi ích của núi lửa.","Dung nham phong hoá thành đất bazan màu mỡ; tạo cảnh quan du lịch; nguồn năng lượng địa nhiệt."],
+["Động đất là gì?","Là sự rung chuyển của mặt đất do các mảng kiến tạo va chạm hoặc đứt gãy."],
+["Động đất, núi lửa thường xảy ra ở đâu?","Ở vùng ranh giới giữa các mảng kiến tạo, ví dụ vành đai lửa Thái Bình Dương."],
+["Khi xảy ra động đất, em cần làm gì?","Chui xuống gầm bàn chắc chắn, tránh xa cửa kính; khi an toàn thì ra nơi trống, tránh xa nhà cao tầng."]]},
+{t:"Bài 13. Địa hình bề mặt Trái Đất. Khoáng sản",c:"blue",q:[
+["Núi có độ cao bao nhiêu? Đặc điểm?","Núi cao trên 500 m so với mực nước biển, đỉnh nhọn, sườn dốc."],
+["Đồi có độ cao bao nhiêu? Đặc điểm?","Đồi cao dưới 200 m so với vùng xung quanh, đỉnh tròn, sườn thoải."],
+["Cao nguyên và đồng bằng khác nhau thế nào?","Cao nguyên: trên 500 m, bề mặt tương đối bằng phẳng. Đồng bằng: dưới 200 m, thấp và bằng phẳng."],
+["Khoáng sản gồm mấy nhóm? Kể tên.","Gồm 3 nhóm: năng lượng, kim loại, phi kim loại."],
+["Than đá, dầu mỏ thuộc nhóm nào? Sắt, đồng thuộc nhóm nào?","Than đá, dầu mỏ: nhóm năng lượng. Sắt, đồng: nhóm kim loại."],
+["Vận dụng: Một dạng địa hình cao 650 m, đỉnh nhọn, sườn dốc — đó là núi hay đồi?","Là núi, vì cao trên 500 m.",1]]},
+{t:"Bài 14. Thực hành: đường đồng mức",c:"blue",q:[
+["Đường đồng mức là gì?","Là đường nối các điểm có cùng độ cao trên bản đồ địa hình."],
+["Trong vở, các đường đồng mức cách nhau bao nhiêu mét?","Cách nhau 100 m."],
+["Đường đồng mức gần nhau cho biết sườn thế nào? Xa nhau thì sao?","Gần nhau: sườn dốc. Xa nhau: sườn thoải."],
+["Vận dụng: Điểm A ở đường đồng mức 200 m, điểm B cách A 3 khoảng đồng mức về phía cao hơn. Độ cao của B?","200 + 3 × 100 = 500 m.",1]]},
+{t:"Bài 15. Lớp vỏ khí. Khí áp và gió",c:"blue",q:[
+["Không khí gồm những khí chính nào? Tỉ lệ bao nhiêu?","Nitơ 78%, ôxi 21%, các khí khác 1%."],
+["Tầng khí quyển nào sát mặt đất, nơi xảy ra mưa, mây?","Tầng đối lưu."],
+["Khí áp là gì? Đo bằng dụng cụ nào?","Khí áp là sức ép của không khí lên bề mặt Trái Đất, đo bằng khí áp kế."],
+["Gió là gì? Gió thổi từ đâu đến đâu?","Gió là không khí chuyển động từ nơi khí áp cao về nơi khí áp thấp."],
+["Kể tên các loại gió chính trên Trái Đất.","Gió Tín phong, gió Tây ôn đới, gió Đông cực."]]},
+{t:"Bài 16. Nhiệt độ không khí. Mây và mưa",c:"blue",q:[
+["Nhiệt độ không khí được đo bằng dụng cụ gì, đơn vị nào?","Đo bằng nhiệt kế, đơn vị là °C."],
+["Một ngày, trạm khí tượng đo nhiệt độ mấy lần, vào giờ nào?","Đo 4 lần: 1 giờ, 7 giờ, 13 giờ, 19 giờ."],
+["Cách tính nhiệt độ trung bình ngày?","Cộng nhiệt độ 4 lần đo rồi chia cho 4."],
+["Mây hình thành như thế nào?","Khi hơi nước trong không khí ngưng tụ ở trên cao tạo thành mây."],
+["Lượng mưa được đo bằng dụng cụ gì, đơn vị nào?","Đo bằng vũ kế, đơn vị là mm."],
+["Vận dụng: 4 lần đo được 24°, 26°, 32°, 28°. Nhiệt độ trung bình ngày là bao nhiêu?","(24 + 26 + 32 + 28) ÷ 4 = 27,5°C.",1]]},
+{t:"Bài 17. Thời tiết và khí hậu. Các đới khí hậu",c:"blue",q:[
+["Thời tiết là gì?","Là trạng thái của khí quyển trong thời gian ngắn (vài giờ đến vài ngày), hay thay đổi."],
+["Khí hậu là gì?","Là thời tiết của một nơi lặp lại trong nhiều năm, tương đối ổn định."],
+["Đới nóng nằm ở đâu, đặc điểm gì?","Nằm giữa hai chí tuyến (23°27′B – 23°27′N), nóng quanh năm."],
+["Đới ôn hoà nằm ở đâu, đặc điểm gì?","Từ chí tuyến đến vòng cực ở cả hai bán cầu, có bốn mùa rõ rệt."],
+["Đới lạnh nằm ở đâu, đặc điểm gì?","Từ vòng cực về hai cực, lạnh quanh năm, có băng tuyết."],
+["Việt Nam thuộc đới khí hậu nào?","Đới nóng (nhiệt đới)."],
+["Vận dụng: Câu 'Hôm nay trời mưa rào' nói về thời tiết hay khí hậu? Vì sao?","Thời tiết, vì chỉ diễn ra trong thời gian ngắn.",1]]}
+]},
+{id:"toan",icon:"➗",name:"Toán",sub:"Số học • Số nguyên • Hình học HK1",lessons:[
+{t:"Số tự nhiên và tính chia hết",c:"",q:[
+["Luỹ thừa aⁿ có nghĩa là gì?","aⁿ = a × a × … × a (có n thừa số a)."],
+["Nhân hai luỹ thừa cùng cơ số làm thế nào? Chia thì sao?","Nhân: giữ cơ số, cộng số mũ. Chia: giữ cơ số, trừ số mũ."],
+["Thứ tự thực hiện phép tính như thế nào?","Luỹ thừa → nhân và chia → cộng và trừ. Có ngoặc thì làm trong ngoặc trước: ( ) → [ ] → { }."],
+["Nêu dấu hiệu chia hết cho 2, 3, 5, 9.","Cho 2: chữ số tận cùng chẵn. Cho 5: tận cùng 0 hoặc 5. Cho 3: tổng các chữ số chia hết cho 3. Cho 9: tổng các chữ số chia hết cho 9."],
+["Số nguyên tố là số như thế nào?","Là số tự nhiên lớn hơn 1, chỉ có 2 ước là 1 và chính nó."],
+["Cách tìm ƯCLN của hai số?","Phân tích ra thừa số nguyên tố, lấy các thừa số chung với số mũ nhỏ nhất rồi nhân lại."],
+["Cách tìm BCNN của hai số?","Phân tích ra thừa số nguyên tố, lấy các thừa số chung và riêng với số mũ lớn nhất rồi nhân lại."],
+["Vận dụng: ƯCLN(12, 18) và BCNN(12, 18) bằng bao nhiêu?","12 = 2²×3; 18 = 2×3². ƯCLN = 2×3 = 6. BCNN = 2²×3² = 36.",1]]},
+{t:"Số nguyên",c:"",q:[
+["Số nguyên gồm những loại số nào?","Số nguyên dương, số 0 và số nguyên âm."],
+["Số đối của 5 là mấy? Số đối của −9 là mấy?","Số đối của 5 là −5. Số đối của −9 là 9."],
+["Cộng hai số nguyên âm làm thế nào?","Cộng hai giá trị tuyệt đối rồi đặt dấu trừ trước kết quả."],
+["Nhân hai số nguyên khác dấu cho kết quả dấu gì? Cùng dấu thì sao?","Khác dấu: kết quả âm. Cùng dấu: kết quả dương."],
+["Vận dụng: Tính (−7) + 3; (−4) × (−5); 6 − (−2).","−4; 20; 8.",1]]},
+{t:"Hình học trực quan",c:"",q:[
+["Tam giác đều có đặc điểm gì?","Có 3 cạnh bằng nhau, 3 góc bằng nhau và bằng 60°."],
+["Công thức diện tích hình chữ nhật và hình vuông?","Hình chữ nhật: S = a × b. Hình vuông: S = a × a."],
+["Công thức diện tích hình thoi?","S = (đường chéo 1 × đường chéo 2) ÷ 2."],
+["Công thức diện tích hình bình hành và hình thang?","Hình bình hành: S = đáy × chiều cao. Hình thang: S = (đáy lớn + đáy nhỏ) × chiều cao ÷ 2."],
+["Vận dụng: Hình thoi có hai đường chéo 6 cm và 8 cm. Diện tích bằng bao nhiêu?","(6 × 8) ÷ 2 = 24 cm².",1]]}
+]},
+{id:"van",icon:"📖",name:"Ngữ văn",sub:"5 chủ điểm HK1 — Kết nối tri thức",lessons:[
+{t:"Các văn bản chính HK1",c:"",q:[
+["'Bài học đường đời đầu tiên' của tác giả nào? Nhân vật chính là ai?","Tác giả Tô Hoài. Nhân vật chính là Dế Mèn."],
+["Dế Mèn đã gây ra hậu quả gì vì tính kiêu căng?","Dế Mèn trêu chị Cốc khiến Dế Choắt bị mổ chết oan."],
+["Bài học Dế Mèn rút ra là gì?","Không được kiêu căng, hung hăng, coi thường người yếu hơn; phải suy nghĩ trước khi hành động."],
+["'Cô bé bán diêm' của tác giả nào, thuộc bài học chủ điểm nào?","Của An-đéc-xen, thuộc chủ điểm 'Yêu thương và chia sẻ'."],
+["Văn bản 'Cô Tô' thuộc thể loại gì, của ai?","Là văn bản du kí (tuỳ bút), của Nguyễn Tuân."],
+["Vận dụng: Em học được điều gì từ câu chuyện của Dế Mèn?","Bé tự trả lời, ví dụ: không trêu chọc, bắt nạt bạn yếu hơn; làm gì cũng phải nghĩ đến hậu quả.",1]]},
+{t:"Tiếng Việt cần nhớ",c:"",q:[
+["Từ phức gồm những loại nào?","Từ ghép và từ láy."],
+["Biện pháp so sánh là gì? Cho ví dụ.","Đối chiếu sự vật này với sự vật khác có nét giống nhau. Ví dụ: 'Mặt trời như quả bóng lửa'."],
+["Biện pháp nhân hoá là gì?","Gọi hoặc tả sự vật bằng từ ngữ vốn dùng cho con người. Ví dụ: 'Chị gió ghé qua cửa sổ'."],
+["Vận dụng: Câu 'Những ngôi sao thức ngoài kia' dùng biện pháp gì?","Nhân hoá (sao 'thức' như con người).",1]]}
+]},
+{id:"anh",icon:"🔤",name:"Tiếng Anh",sub:"Unit 1–5 — Global Success",lessons:[
+{t:"Ngữ pháp trọng tâm Unit 1–5",c:"",q:[
+["Thì hiện tại đơn dùng khi nào? Động từ với He/She/It thêm gì?","Diễn tả thói quen, sự thật. Với He/She/It, động từ thêm -s hoặc -es."],
+["Trạng từ tần suất gồm những từ nào?","always (luôn luôn), usually (thường), often (thường xuyên), sometimes (đôi khi), never (không bao giờ)."],
+["'There is' và 'There are' khác nhau thế nào?","There is + danh từ số ít. There are + danh từ số nhiều."],
+["Thì hiện tại tiếp diễn có cấu trúc gì? Dùng khi nào?","am/is/are + V-ing. Dùng cho hành động đang xảy ra lúc nói."],
+["So sánh hơn của tính từ ngắn và tính từ dài?","Tính từ ngắn: thêm -er (big → bigger). Tính từ dài: more + tính từ (beautiful → more beautiful)."],
+["'Must' và 'mustn't' có nghĩa là gì?","Must: phải (bắt buộc). Mustn't: không được phép (cấm)."],
+["Vận dụng: Chia động từ — She (go) ___ to school by bike. Look! He (run) ___ fast.","goes; is running.",1]]}
+]},
+{id:"su",icon:"🏺",name:"Lịch sử",sub:"Nguyên thuỷ đến văn minh cổ đại",lessons:[
+{t:"Lịch sử và các nền văn minh cổ đại",c:"",q:[
+["Lịch sử là môn học về điều gì?","Về quá khứ của loài người và xã hội loài người."],
+["Có những loại tư liệu lịch sử nào?","Tư liệu hiện vật, tư liệu chữ viết, tư liệu truyền miệng."],
+["Năm 1945 thuộc thế kỉ nào?","Thế kỉ XX (thế kỉ 20)."],
+["Người nguyên thuỷ sống bằng cách nào?","Săn bắt, hái lượm, sống thành bầy người; về sau biết trồng trọt và chăn nuôi."],
+["Văn minh Ai Cập cổ đại hình thành bên sông nào? Lưỡng Hà bên sông nào?","Ai Cập: sông Nin. Lưỡng Hà: sông Ti-gơ-rơ và Ơ-phơ-rát."],
+["Vận dụng: Vì sao các nền văn minh cổ đại thường hình thành bên các dòng sông lớn?","Vì sông cung cấp nước, đất phù sa màu mỡ để trồng trọt và đường giao thông thuận lợi.",1]]}
+]},
+{id:"gdcd",icon:"💛",name:"GDCD",sub:"Phẩm chất tốt đẹp mỗi ngày",lessons:[
+{t:"Các chủ đề HK1",c:"",q:[
+["Vì sao cần tự hào về truyền thống gia đình, dòng họ?","Vì truyền thống tốt đẹp (hiếu học, đoàn kết, nghề truyền thống…) là điều quý giá cần giữ gìn và phát huy."],
+["Yêu thương con người được biểu hiện như thế nào?","Quan tâm, chia sẻ, giúp đỡ người khác bằng hành động cụ thể."],
+["Siêng năng, kiên trì là gì?","Siêng năng là chăm chỉ làm việc; kiên trì là không bỏ cuộc khi gặp khó khăn."],
+["Tôn trọng sự thật là gì?","Là trung thực, nói đúng sự thật, dám bảo vệ lẽ phải."],
+["Vận dụng: Nêu 2 việc làm thể hiện lòng yêu thương con người.","Ví dụ: giúp bạn học yếu; quyên góp ủng hộ bạn khó khăn; nhường ghế cho người già trên xe buýt.",1]]}
+]},
+{id:"tin",icon:"💻",name:"Tin học",hot:true,sub:"Trắc nghiệm ôn thi HK1 — 61 câu từ trang của giáo viên",note:"📌 <b>61 câu</b> gồm 40 câu chọn đáp án, 15 câu Đúng/Sai (mỗi câu 4 ý) và 6 câu tự luận, lấy từ <a href=\"https://phanvananhhk88-pixel.github.io/-N-T-P---THI-TH-/\" target=\"_blank\" rel=\"noopener\">trang ôn tập của giáo viên</a>. Bé chọn đáp án, trang báo đúng/sai ngay. Bài làm chỉ giữ trong lúc đang mở trang.",lessons:[]},
+{id:"nghethuat",icon:"🎨",name:"Nghệ thuật",sub:"Âm nhạc & Mĩ thuật — ôn theo vở lớp",note:"📌 Nội dung Nghệ thuật mỗi trường dạy khác nhau — bé ôn theo đúng vở và sách bài tập của lớp mình nhé.",lessons:[
+{t:"Ôn tập theo vở",c:"",q:[
+["Bài hát nào em đã học trong HK1? Thuộc lời bài hát đó chưa?","Bé tự kể tên các bài hát đã học và hát lại một đoạn để kiểm tra thuộc lời."],
+["Nhịp 2/4 có nghĩa là gì?","Mỗi ô nhịp có 2 phách, mỗi phách bằng một nốt đen."],
+["Màu nóng gồm những màu nào? Màu lạnh gồm những màu nào?","Màu nóng: đỏ, cam, vàng. Màu lạnh: xanh dương, xanh lá, tím."]]}
+]},
+{id:"gdtc",icon:"🏃",name:"GD Thể chất",sub:"Thực hành vận động mỗi ngày",note:"📌 Môn này chủ yếu kiểm tra thực hành — bé tập lại các động tác ở nhà khoảng 15 phút mỗi ngày là được.",lessons:[
+{t:"Ôn tập thực hành",c:"",q:[
+["Khi tập hợp hàng dọc, khẩu lệnh điểm số như thế nào?","Học sinh lần lượt hô số thứ tự của mình từ đầu hàng đến cuối hàng theo hướng dẫn của thầy cô."],
+["Bài thể dục phát triển chung gồm những động tác nào em đã học?","Bé tự kể và tập lại theo thứ tự đã học trên lớp (vươn thở, tay, chân, lườn, bụng, toàn thân…)."]]}
+]}
+];
+var TIN_QUIZ=[{"t":"single_choice","s":"I","n":1,"topic":"Máy tính và cộng đồng","q":"Bản tin dự báo thời tiết có nội dung “Ngày mai trời nắng, nhiệt độ 30°C” được in trên một tờ giấy. Trong tình huống này, nội dung dự báo và tờ giấy lần lượt là gì?","e":"A. Thông tin và vật mang tin.","o":["Thông tin và vật mang tin.","Dữ liệu và thiết bị số.","Vật mang tin và thông tin.","Thiết bị số và dữ liệu."],"a":0},{"t":"single_choice","s":"I","n":2,"topic":"Máy tính và cộng đồng","q":"Các hoạt động cơ bản trong quá trình xử lí thông tin của con người được nêu đầy đủ ở phương án nào?","e":"A. Thu nhận, lưu trữ, xử lí và truyền thông tin.","o":["Thu nhận, lưu trữ, xử lí và truyền thông tin.","Thu nhận, lắp ráp, kết nối và truyền thông tin.","Lưu trữ, cài đặt, xử lí và kết nối thông tin.","Thu nhận, kết nối Internet, lưu trữ và truyền thông tin."],"a":0},{"t":"single_choice","s":"I","n":3,"topic":"Máy tính và cộng đồng","q":"Đơn vị nhỏ nhất dùng để biểu diễn và lưu trữ thông tin trong máy tính là gì?","e":"C. Bit","o":["Byte","Kilobyte","Bit","Megabyte"],"a":2},{"t":"single_choice","s":"I","n":4,"topic":"Máy tính và cộng đồng","q":"Theo cách tính gần đúng trong sách giáo khoa, 1 GB xấp xỉ bằng bao nhiêu byte?","e":"D. 1 tỉ byte","o":["1 nghìn byte","1 triệu byte","1 triệu tỉ byte","1 tỉ byte"],"a":3},{"t":"single_choice","s":"I","n":5,"topic":"Mạng máy tính và Internet","q":"Mạng máy tính có lợi ích gì?","e":"A. Chia sẻ thông tin và tài nguyên.","o":["Chia sẻ thông tin và tài nguyên.","Chỉ dùng để lưu trữ dữ liệu.","Chỉ dùng để soạn thảo văn bản.","Chỉ dùng để chơi trò chơi."],"a":0},{"t":"single_choice","s":"I","n":6,"topic":"Mạng máy tính và Internet","q":"Thiết bị nào dùng để kết nối các thiết bị trong mạng máy tính?","e":"D. Bộ chuyển mạch (Switch)","o":["Máy in","Máy tính xách tay","Điện thoại thông minh","Bộ chuyển mạch (Switch)"],"a":3},{"t":"single_choice","s":"I","n":7,"topic":"Mạng máy tính và Internet","q":"Khi nào mạng không dây tiện dụng hơn mạng có dây?","e":"B. Máy tính xách tay di chuyển","o":["Máy tính để bàn cố định","Máy tính xách tay di chuyển","Máy tính không có kết nối không dây","Thiết bị cần dùng dây mạng"],"a":1},{"t":"single_choice","s":"I","n":8,"topic":"Mạng máy tính và Internet","q":"Ưu điểm của mạng không dây là gì?","e":"C. Dễ di chuyển, không cần dây cáp","o":["Không cần thiết bị mạng","Luôn có tốc độ cao hơn","Dễ di chuyển, không cần dây cáp","Không bị gián đoạn kết nối"],"a":2},{"t":"single_choice","s":"I","n":9,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"World Wide Web (WWW) là gì?","e":"B. Mạng thông tin toàn cầu","o":["Phần mềm soạn thảo văn bản","Mạng thông tin toàn cầu","Thiết bị kết nối mạng","Địa chỉ thư điện tử"],"a":1},{"t":"single_choice","s":"I","n":10,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Phần mềm truy cập trang web gọi là gì?","e":"A. Trình duyệt web","o":["Trình duyệt web","Máy tìm kiếm","Bộ xử lí","Phần mềm diệt virus"],"a":0},{"t":"single_choice","s":"I","n":11,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Ưu điểm của thư điện tử là gì?","e":"B. Gửi nhanh, tiết kiệm thời gian","o":["Không cần kết nối Internet","Gửi nhanh, tiết kiệm thời gian","Không gửi được tệp đính kèm","Người nhận luôn đọc ngay"],"a":1},{"t":"single_choice","s":"I","n":12,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Từ khóa nào phù hợp để tìm thời tiết Đồng Nai?","e":"C. Thời tiết Đồng Nai hôm nay","o":["Mạng Internet","Thông tin thời tiết","Thời tiết Đồng Nai hôm nay","Máy tính"],"a":2},{"t":"single_choice","s":"I","n":13,"topic":"Máy tính và cộng đồng","q":"Nội dung dòng chữ “Ngày mai trời mưa” cho con người biết điều gì?","e":"A. Thông tin","o":["Thông tin","Vật mang tin","Thiết bị số","Phần mềm"],"a":0},{"t":"single_choice","s":"I","n":14,"topic":"Máy tính và cộng đồng","q":"Bước nào thường được thực hiện đầu tiên khi xử lí thông tin?","e":"B. Thu nhận thông tin","o":["Lưu trữ thông tin","Thu nhận thông tin","Truyền thông tin","Xử lí thông tin"],"a":1},{"t":"single_choice","s":"I","n":15,"topic":"Máy tính và cộng đồng","q":"Đơn vị nhỏ nhất dùng để biểu diễn thông tin trong máy tính là gì?","e":"C. Bit","o":["Byte","Kilobyte","Bit","Megabyte"],"a":2},{"t":"single_choice","s":"I","n":16,"topic":"Máy tính và cộng đồng","q":"Một gigabyte (GB) xấp xỉ bằng bao nhiêu byte?","e":"C. Một tỉ byte","o":["Một nghìn byte","Một triệu byte","Một tỉ byte","Một nghìn tỉ byte"],"a":2},{"t":"single_choice","s":"I","n":17,"topic":"Mạng máy tính và Internet","q":"Mạng máy tính giúp người dùng thực hiện việc nào sau đây?","e":"A. Chia sẻ dữ liệu giữa các máy tính","o":["Chia sẻ dữ liệu giữa các máy tính","Tăng tốc độ xử lí của máy tính","Tăng dung lượng bộ nhớ máy tính","Thay thế hệ điều hành máy tính"],"a":0},{"t":"single_choice","s":"I","n":18,"topic":"Mạng máy tính và Internet","q":"Thiết bị nào sau đây dùng để kết nối các máy tính trong mạng?","e":"C. Switch","o":["Bàn phím","Màn hình","Switch","Loa máy tính"],"a":2},{"t":"single_choice","s":"I","n":19,"topic":"Mạng máy tính và Internet","q":"Trường hợp nào mạng không dây thuận tiện hơn mạng có dây?","e":"B. Máy tính thường xuyên di chuyển","o":["Máy tính đặt cố định","Máy tính thường xuyên di chuyển","Máy tính kết nối bằng cáp","Máy tính không cần kết nối mạng"],"a":1},{"t":"single_choice","s":"I","n":20,"topic":"Mạng máy tính và Internet","q":"Ưu điểm nào phù hợp với mạng không dây?","e":"A. Không cần dây nối đến thiết bị","o":["Không cần dây nối đến thiết bị","Không cần thiết bị mạng","Luôn có tốc độ nhanh hơn","Không bao giờ bị mất kết nối"],"a":0},{"t":"single_choice","s":"I","n":21,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Tập hợp các trang web có liên quan được gọi là gì?","e":"C. Website","o":["Trình duyệt web","Máy tìm kiếm","Website","Thư điện tử"],"a":2},{"t":"single_choice","s":"I","n":22,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Phần mềm dùng để truy cập các trang web là gì?","e":"A. Trình duyệt web","o":["Trình duyệt web","Máy tìm kiếm","Phần mềm vẽ","Phần mềm bảng tính"],"a":0},{"t":"single_choice","s":"I","n":23,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Ưu điểm của thư điện tử là gì?","e":"A. Gửi thư nhanh chóng","o":["Gửi thư nhanh chóng","Không cần kết nối Internet","Người nhận phải đọc ngay","Không bao giờ có thư rác"],"a":0},{"t":"single_choice","s":"I","n":24,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Muốn tìm cách phòng tránh bệnh sốt xuất huyết, từ khóa nào phù hợp nhất?","e":"C. Phòng tránh sốt xuất huyết","o":["Sức khỏe","Bệnh truyền nhiễm","Phòng tránh sốt xuất huyết","Tìm kiếm Internet"],"a":2},{"t":"single_choice","s":"I","n":25,"topic":"Máy tính và cộng đồng","q":"Một byte gồm bao nhiêu bit?","e":"C. 8 bit","o":["2 bit","4 bit","8 bit","16 bit"],"a":2},{"t":"single_choice","s":"I","n":26,"topic":"Máy tính và cộng đồng","q":"Theo cách tính gần đúng, 1 KB xấp xỉ bằng bao nhiêu byte?","e":"A. 1 nghìn byte","o":["1 nghìn byte","1 triệu byte","1 tỉ byte","1 triệu tỉ byte"],"a":0},{"t":"single_choice","s":"I","n":27,"topic":"Máy tính và cộng đồng","q":"Theo cách tính gần đúng, 1 MB xấp xỉ bằng bao nhiêu byte?","e":"B. 1 triệu byte","o":["1 nghìn byte","1 triệu byte","1 tỉ byte","1 nghìn tỉ byte"],"a":1},{"t":"single_choice","s":"I","n":28,"topic":"Máy tính và cộng đồng","q":"Đơn vị nào sau đây lớn hơn MB?","e":"D. GB","o":["Bit","Byte","KB","GB"],"a":3},{"t":"single_choice","s":"I","n":29,"topic":"Mạng máy tính và Internet","q":"Thiết bị nào hỗ trợ các thiết bị không dây kết nối vào mạng?","e":"B. Access Point","o":["Máy in","Access Point","Bàn phím","Loa"],"a":1},{"t":"single_choice","s":"I","n":30,"topic":"Mạng máy tính và Internet","q":"Bộ phận nào thường dùng để kết nối có dây giữa máy tính và thiết bị mạng?","e":"A. Cáp mạng","o":["Cáp mạng","Màn hình","Chuột","Tai nghe"],"a":0},{"t":"single_choice","s":"I","n":31,"topic":"Mạng máy tính và Internet","q":"Đặc điểm nào mô tả đúng Internet?","e":"B. Kết nối nhiều mạng máy tính trên phạm vi toàn cầu","o":["Chỉ kết nối máy tính trong một phòng","Kết nối nhiều mạng máy tính trên phạm vi toàn cầu","Chỉ dùng để chơi trò chơi","Không hỗ trợ trao đổi thông tin"],"a":1},{"t":"single_choice","s":"I","n":32,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Công dụng chính của máy tìm kiếm là gì?","e":"B. Tìm thông tin trên Internet theo từ khóa","o":["Tạo mạng máy tính","Tìm thông tin trên Internet theo từ khóa","Soạn thảo văn bản","Quét virus ngoại tuyến"],"a":1},{"t":"single_choice","s":"I","n":33,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Khi muốn tìm cách tiết kiệm điện trong gia đình, từ khóa nào phù hợp nhất?","e":"C. Cách tiết kiệm điện trong gia đình","o":["Gia đình","Điện","Cách tiết kiệm điện trong gia đình","Máy tính"],"a":2},{"t":"single_choice","s":"I","n":34,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Sau khi nhập từ khóa vào ô tìm kiếm, người dùng thường làm gì?","e":"A. Nhấn Enter để thực hiện tìm kiếm","o":["Nhấn Enter để thực hiện tìm kiếm","Tắt máy tính","Rút dây mạng","Xóa trình duyệt"],"a":0},{"t":"single_choice","s":"I","n":35,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Khi xem kết quả tìm kiếm, người dùng nên làm gì?","e":"B. Kiểm tra nguồn và mức độ đáng tin cậy","o":["Tin mọi kết quả ngay lập tức","Kiểm tra nguồn và mức độ đáng tin cậy","Chọn kết quả đầu tiên trong mọi trường hợp","Chia sẻ ngay mà không đọc"],"a":1},{"t":"single_choice","s":"I","n":36,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Điều kiện thường cần có để sử dụng thư điện tử là gì?","e":"A. Tài khoản thư điện tử và kết nối Internet","o":["Tài khoản thư điện tử và kết nối Internet","Máy in màu","Máy chiếu","Cáp HDMI"],"a":0},{"t":"single_choice","s":"I","n":37,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Khi nhận thư từ người lạ có liên kết đáng ngờ, em nên làm gì?","e":"C. Không tùy tiện mở liên kết hoặc tệp đính kèm","o":["Nhấn vào ngay","Chuyển tiếp cho tất cả bạn bè","Không tùy tiện mở liên kết hoặc tệp đính kèm","Cung cấp mật khẩu"],"a":2},{"t":"single_choice","s":"I","n":38,"topic":"Mạng máy tính và Internet","q":"Thiết bị nào KHÔNG phải thiết bị mạng thường gặp?","e":"D. Bút chì","o":["Switch","Access Point","Cáp nối","Bút chì"],"a":3},{"t":"single_choice","s":"I","n":39,"topic":"Mạng máy tính và Internet","q":"Một phòng máy muốn chia sẻ máy in có cổng mạng cho nhiều máy tính. Cách kết nối phù hợp là gì?","e":"A. Kết nối máy in và các máy tính với thiết bị mạng phù hợp","o":["Kết nối máy in và các máy tính với thiết bị mạng phù hợp","Chỉ cắm máy in vào ổ điện","Đặt máy in cạnh máy tính","Tắt Switch"],"a":0},{"t":"single_choice","s":"I","n":40,"topic":"Mạng máy tính và Internet","q":"Phát biểu nào đúng về Internet?","e":"C. Internet hỗ trợ học tập, trao đổi và tìm kiếm thông tin","o":["Mọi thông tin trên Internet đều chính xác","Internet chỉ phục vụ giải trí","Internet hỗ trợ học tập, trao đổi và tìm kiếm thông tin","Internet không có thông tin hình ảnh"],"a":2},{"t":"true_false_group","s":"II","n":1,"topic":"Mạng máy tính và Internet","q":"Internet kết nối các mạng máy tính trên toàn thế giới và mang lại nhiều lợi ích trong học tập, công việc và cuộc sống.","e":"a) Đúng, b) Sai, c) Đúng, d) Sai","st":[["Internet giúp người dùng trao đổi thông tin và liên lạc với nhau.",true],["Internet chỉ cung cấp thông tin dưới dạng văn bản.",false],["Internet có thể được sử dụng để học tập, tìm kiếm thông tin và giải trí.",true],["Mọi thông tin trên Internet đều chính xác và đáng tin cậy.",false]]},{"t":"true_false_group","s":"II","n":2,"topic":"Mạng máy tính và Internet","q":"Một phòng máy có hai máy tính, một máy in có cổng kết nối mạng và một Switch. Nhà trường muốn kết nối các thiết bị này thành mạng máy tính để chia sẻ tài nguyên.","e":"a) Đúng, b) Đúng, c) Đúng, d) Sai","st":[["Có thể kết nối mỗi máy tính với Switch bằng dây cáp mạng.",true],["Có thể kết nối máy in có cổng mạng với Switch bằng dây cáp mạng.",true],["Switch giúp kết nối các thiết bị trong mạng máy tính với nhau.",true],["Chỉ cần cắm máy in vào ổ điện là các máy tính có thể dùng chung máy in, không cần kết nối mạng.",false]]},{"t":"true_false_group","s":"II","n":3,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Khi cần tìm thông tin trên Internet, người dùng có thể sử dụng máy tìm kiếm bằng cách nhập từ khóa phù hợp.","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Máy tìm kiếm giúp tìm thông tin dựa trên từ khóa do người dùng nhập.",true],["Kết quả tìm kiếm có thể là danh sách các trang web liên quan.",true],["Máy tìm kiếm chỉ tìm được thông tin dưới dạng hình ảnh.",false],["Từ khóa càng phù hợp với nội dung cần tìm thì kết quả tìm kiếm thường càng hữu ích.",true]]},{"t":"true_false_group","s":"II","n":4,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Thư điện tử là phương tiện giúp người dùng gửi và nhận thư qua Internet, đồng thời có thể trao đổi các tệp đính kèm.","e":"a) Đúng, b) Đúng, c) Đúng, d) Sai","st":[["Thư điện tử có thể gửi nhanh và tiết kiệm thời gian so với thư truyền thống.",true],["Thư điện tử có thể gửi kèm tệp như hình ảnh hoặc tài liệu.",true],["Muốn sử dụng thư điện tử, người dùng thường cần có tài khoản thư điện tử.",true],["Thư điện tử không có nguy cơ nhận thư rác hoặc thư giả mạo.",false]]},{"t":"true_false_group","s":"II","n":5,"topic":"Mạng máy tính và Internet","q":"Hiện nay, học sinh có thể sử dụng Internet để tìm tài liệu, học trực tuyến, trao đổi thông tin và phục vụ nhiều hoạt động trong cuộc sống.","e":"a) Đúng, b) Sai, c) Đúng, d) Đúng","st":[["Internet kết nối nhiều mạng máy tính trên phạm vi toàn cầu.",true],["Internet chỉ phục vụ việc giải trí.",false],["Internet hỗ trợ trao đổi thông tin ở xa.",true],["Người dùng có thể tìm kiếm tài liệu học tập trên Internet.",true]]},{"t":"true_false_group","s":"II","n":6,"topic":"Mạng máy tính và Internet","q":"Trong phòng máy tính của trường, nhiều máy tính và một số thiết bị như máy in, Switch, Router được sử dụng để trao đổi dữ liệu và chia sẻ tài nguyên.","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Máy tính là thiết bị đầu cuối trong mạng.",true],["Switch là thiết bị kết nối mạng.",true],["Router là phần mềm soạn thảo văn bản.",false],["Có thể kết nối máy tính với thiết bị mạng phù hợp để tạo thành mạng.",true]]},{"t":"true_false_group","s":"II","n":7,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Khi cần tìm tài liệu học tập, hình ảnh hoặc thông tin về một chủ đề, người dùng có thể sử dụng máy tìm kiếm và nhập từ khóa phù hợp.","e":"a) Đúng, b) Sai, c) Đúng, d) Sai","st":[["Người dùng nhập từ khóa để tìm thông tin.",true],["Máy tìm kiếm chỉ tìm được văn bản.",false],["Kết quả tìm kiếm có thể gồm các liên kết trang web.",true],["Mọi kết quả tìm kiếm đều chính xác và đáng tin cậy.",false]]},{"t":"true_false_group","s":"II","n":8,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Trong học tập và công việc, thư điện tử được sử dụng để gửi, nhận nội dung và trao đổi tệp qua mạng Internet.","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Thư điện tử có thể gửi kèm tệp.",true],["Gửi thư điện tử thường nhanh hơn thư giấy.",true],["Người nhận bắt buộc phải đọc thư ngay khi gửi.",false],["Thư điện tử có thể gặp thư rác.",true]]},{"t":"true_false_group","s":"II","n":9,"topic":"Máy tính và cộng đồng","q":"Một byte gồm 8 bit. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Một byte gồm 8 bit.",true],["Bit là đơn vị nhỏ nhất dùng để biểu diễn thông tin trong máy tính.",true],["Một byte gồm 8 kilobyte.",false],["Các đơn vị đo dung lượng thông tin gồm byte, kilobyte, megabyte, gigabyte.",true]]},{"t":"true_false_group","s":"II","n":10,"topic":"Mạng máy tính và Internet","q":"Mạng không dây cho phép các thiết bị kết nối và trao đổi dữ liệu mà không cần dây cáp mạng. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Sai, c) Đúng, d) Đúng","st":[["Mạng không dây truyền dữ liệu bằng sóng vô tuyến.",true],["Mạng không dây không cần bất kỳ thiết bị mạng nào để hoạt động.",false],["Bộ định tuyến không dây (router Wi-Fi) có thể giúp thiết bị kết nối mạng không dây.",true],["Thiết bị kết nối Wi-Fi có thể truy cập mạng mà không cần cắm dây cáp mạng trực tiếp.",true]]},{"t":"true_false_group","s":"II","n":11,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Website là tập hợp các trang web có liên quan với nhau. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Website thường gồm nhiều trang web có liên quan.",true],["Trang chủ thường là trang đầu tiên khi truy cập một website.",true],["Mỗi website bắt buộc chỉ có duy nhất một trang web.",false],["Có thể sử dụng trình duyệt web để truy cập website.",true]]},{"t":"true_false_group","s":"II","n":12,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Trình duyệt web và máy tìm kiếm hỗ trợ người dùng khai thác thông tin trên Internet. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Trình duyệt web là phần mềm dùng để truy cập các trang web.",true],["Máy tìm kiếm hỗ trợ người dùng tìm thông tin theo từ khóa.",true],["Trình duyệt web và máy tìm kiếm là cùng một loại phần mềm.",false],["Người dùng có thể sử dụng máy tìm kiếm thông qua trình duyệt web.",true]]},{"t":"true_false_group","s":"II","n":13,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Từ khóa có vai trò quan trọng khi tìm kiếm thông tin trên Internet. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Đúng, d) Sai","st":[["Từ khóa cần phù hợp với thông tin người dùng muốn tìm.",true],["Từ khóa càng liên quan đến nội dung cần tìm thì kết quả thường càng hữu ích.",true],["Có thể sử dụng một cụm từ ngắn gọn làm từ khóa tìm kiếm.",true],["Nhập từ khóa không liên quan sẽ luôn giúp tìm được kết quả chính xác hơn.",false]]},{"t":"true_false_group","s":"II","n":14,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Các bước tìm kiếm thông tin trên Internet bằng máy tìm kiếm. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Đúng, d) Sai","st":[["Mở trình duyệt web để truy cập Internet.",true],["Truy cập trang web của máy tìm kiếm.",true],["Nhập từ khóa vào ô tìm kiếm rồi nhấn Enter.",true],["Sau khi có kết quả, không cần xem nội dung mà phải chọn ngay kết quả đầu tiên.",false]]},{"t":"true_false_group","s":"II","n":15,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Sử dụng thư điện tử an toàn. Hãy xác định Đúng hoặc Sai cho từng ý:","e":"a) Đúng, b) Đúng, c) Sai, d) Đúng","st":[["Không nên tùy tiện mở tệp đính kèm hoặc liên kết đáng ngờ trong thư điện tử.",true],["Cần kiểm tra người gửi và nội dung thư khi nhận được thư lạ.",true],["Có thể chia sẻ mật khẩu thư điện tử cho người khác để họ đăng nhập giúp.",false],["Liên kết giả mạo có thể dẫn người dùng đến trang web lừa đảo.",true]]},{"t":"essay","s":"III","n":1,"topic":"Mạng máy tính và Internet","q":"Em hãy nêu một ví dụ trong học tập hoặc cuộc sống mà sử dụng mạng không dây thuận tiện hơn mạng có dây. Vì sao em cho rằng mạng không dây thuận tiện hơn?","e":"Nêu ví dụ phù hợp; giải thích mạng không dây thuận tiện vì thiết bị có thể di chuyển, không cần dây cáp nối trực tiếp.","a":"Nêu ví dụ phù hợp; giải thích mạng không dây thuận tiện vì thiết bị có thể di chuyển, không cần dây cáp nối trực tiếp."},{"t":"essay","s":"III","n":2,"topic":"Mạng máy tính và Internet","q":"An dùng máy tính xách tay để học ở nhiều vị trí khác nhau trong lớp và cần kết nối Internet. Theo em, An nên sử dụng mạng có dây hay mạng không dây? Vì sao?","e":"Chọn mạng không dây; giải thích thiết bị có thể di chuyển, truy cập mạng mà không cần dây cáp nối trực tiếp.","a":"Chọn mạng không dây; giải thích thiết bị có thể di chuyển, truy cập mạng mà không cần dây cáp nối trực tiếp."},{"t":"essay","s":"III","n":3,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Em muốn tìm hiểu những lợi ích của cây xanh đối với cuộc sống. a) Em hãy xác định từ khóa tìm kiếm phù hợp. b) Trình bày các bước để thực hiện tìm kiếm thông tin đó trên Internet dựa vào từ khóa đã chọn ở câu a.","e":"Từ khóa ví dụ: “lợi ích của cây xanh”. Các bước: truy cập máy tìm kiếm (ví dụ www.google.com); nhập từ khóa vào ô tìm kiếm; nhấn Enter; xem và chọn nội dung phù hợp.","a":"Từ khóa ví dụ: “lợi ích của cây xanh”. Các bước: truy cập máy tìm kiếm (ví dụ www.google.com); nhập từ khóa vào ô tìm kiếm; nhấn Enter; xem và chọn nội dung phù hợp."},{"t":"essay","s":"III","n":4,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Em muốn tìm hiểu cách tiết kiệm điện trong gia đình. a) Em hãy xác định từ khóa tìm kiếm phù hợp. b) Trình bày các bước để thực hiện tìm kiếm thông tin đó trên Internet dựa vào từ khóa đã chọn ở câu a.","e":"Từ khóa ví dụ: “cách tiết kiệm điện trong gia đình”. Truy cập máy tìm kiếm; nhập từ khóa; nhấn Enter; xem và chọn kết quả phù hợp.","a":"Từ khóa ví dụ: “cách tiết kiệm điện trong gia đình”. Truy cập máy tìm kiếm; nhập từ khóa; nhấn Enter; xem và chọn kết quả phù hợp."},{"t":"essay","s":"III","n":5,"topic":"Mạng máy tính và Internet","q":"Trong một buổi học ngoài sân trường, học sinh sử dụng máy tính để truy cập Internet. Có lúc các em cần di chuyển đến vị trí khác nhưng vẫn tiếp tục truy cập mạng. Theo em, trong tình huống này mạng không dây và mạng có dây loại nào tiện dụng hơn? Vì sao?","e":"Mạng không dây tiện dụng hơn; thiết bị có thể di chuyển mà không cần dây cáp nối trực tiếp.","a":"Mạng không dây tiện dụng hơn; thiết bị có thể di chuyển mà không cần dây cáp nối trực tiếp."},{"t":"essay","s":"III","n":6,"topic":"Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin","q":"Em muốn xem dự báo thời tiết tại Đà Lạt vào ngày mai. a) Em hãy xác định từ khóa tìm kiếm phù hợp. b) Trình bày các bước để thực hiện tìm kiếm thông tin đó trên Internet dựa vào từ khóa đã chọn ở câu a.","e":"Từ khóa ví dụ: “dự báo thời tiết Đà Lạt ngày mai”. Truy cập máy tìm kiếm; nhập từ khóa; nhấn Enter; chọn nội dung phù hợp. Học sinh làm cách khác nếu đúng vẫn được chấp nhận.","a":"Từ khóa ví dụ: “dự báo thời tiết Đà Lạt ngày mai”. Truy cập máy tìm kiếm; nhập từ khóa; nhấn Enter; chọn nội dung phù hợp. Học sinh làm cách khác nếu đúng vẫn được chấp nhận."}];
+
+// Đưa Tin học lên ngay sau Địa lí để bé dễ thấy khi ôn thi
+(function(){var ti=-1;for(var i=0;i<DATA.length;i++)if(DATA[i].id==='tin')ti=i;if(ti>3){var t=DATA.splice(ti,1)[0];DATA.splice(3,0,t);}})();
+var quiz={filter:'all',idx:0,ans:{},self:{},revealed:{},essay:{},confirmReset:false};
+var QUIZ_FILTERS=[['all','Tất cả 61 câu'],['single_choice','Chọn đáp án · 40'],['true_false_group','Đúng / Sai · 15'],['essay','Tự luận · 6'],['wrong','Ôn câu sai']];
+var QUIZ_TYPE={single_choice:'Chọn một đáp án đúng',true_false_group:'Đúng hay Sai? (4 ý)',essay:'Tự luận'};
+function escQ(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function qStatus(i){var q=TIN_QUIZ[i];
+  if(q.t==='single_choice'){if(quiz.ans[i]===undefined)return 'todo';return quiz.ans[i]===q.a?'right':'wrong';}
+  if(q.t==='true_false_group'){var a=quiz.ans[i];if(!a||a.every(function(v){return v===null;}))return 'todo';
+    if(a.some(function(v){return v===null;}))return 'doing';
+    return a.every(function(v,j){return v===q.st[j][1];})?'right':'wrong';}
+  if(quiz.self[i]===undefined)return quiz.revealed[i]?'doing':'todo';
+  return quiz.self[i]?'right':'wrong';}
+function quizList(){var r=[];TIN_QUIZ.forEach(function(q,i){
+  if(quiz.filter==='all'||q.t===quiz.filter||(quiz.filter==='wrong'&&qStatus(i)==='wrong'))r.push(i);});return r;}
+function renderQuiz(scroll){
+  var box=document.getElementById('tinQuiz');if(!box)return;
+  var list=quizList();
+  if(quiz.idx>=list.length)quiz.idx=Math.max(0,list.length-1);
+  var doneAll=0,rightAll=0,wrongAll=0;
+  TIN_QUIZ.forEach(function(q,i){var s=qStatus(i);if(s==='right'){doneAll++;rightAll++;}if(s==='wrong'){doneAll++;wrongAll++;}});
+  var h='<div class="quiz-chips" role="group" aria-label="Chọn phần câu hỏi">';
+  QUIZ_FILTERS.forEach(function(f){
+    var label=f[1]+(f[0]==='wrong'?' · '+wrongAll:'');
+    h+='<button class="chip'+(quiz.filter===f[0]?' active':'')+'" data-qfilter="'+f[0]+'"'+(f[0]==='wrong'&&wrongAll===0?' disabled':'')+'>'+label+'</button>';});
+  h+='</div>';
+  h+='<div class="quiz-score"><span>Đã làm <b>'+doneAll+' / 61</b> câu</span><span>Đúng <b>'+rightAll+'</b></span><span>Sai <b>'+wrongAll+'</b></span>'
+    +'<button class="chip chip-reset" data-qreset="1">'+(quiz.confirmReset?'Bấm lần nữa để xóa bài làm':'↺ Làm lại từ đầu')+'</button></div>';
+  h+='<div class="progress quiz-prog"><i style="width:'+(doneAll/61*100)+'%"></i></div>';
+  if(doneAll===61)h+='<div class="quiz-done">🎉 Bé đã làm hết 61 câu — đúng '+rightAll+' / 61 câu!'+(wrongAll?' Bấm “Ôn câu sai” để xem lại '+wrongAll+' câu sai nhé.':' Tuyệt vời, không sai câu nào!')+'</div>';
+  if(!list.length){h+='<div class="lesson">Chưa có câu sai nào trong phần này. Bé cứ làm tiếp nhé!</div>';box.innerHTML=h;return;}
+  var i=list[quiz.idx],q=TIN_QUIZ[i],st=qStatus(i);
+  h+='<div class="lesson quiz-card">';
+  h+='<div class="quiz-meta"><span class="quiz-tag">Phần '+q.s+' · Câu '+q.n+'</span><span class="quiz-tag quiz-tag2">'+QUIZ_TYPE[q.t]+'</span><span class="small">'+escQ(q.topic)+'</span><span class="small quiz-pos">Câu '+(quiz.idx+1)+' / '+list.length+'</span></div>';
+  h+='<p class="quiz-q">'+escQ(q.q)+'</p>';
+  if(q.t==='single_choice'){
+    var chosen=quiz.ans[i];
+    q.o.forEach(function(opt,j){
+      var cls='opt-btn',mark='';
+      if(chosen!==undefined){if(j===q.a){cls+=' right';mark=' ✓';}else if(j===chosen){cls+=' wrong';mark=' ✗';}else cls+=' dim';}
+      h+='<button class="'+cls+'" data-qopt="'+j+'" aria-label="Đáp án '+'ABCD'[j]+': '+escQ(opt)+'" aria-pressed="'+(chosen===j)+'"'+(chosen!==undefined?' disabled':'')+'><span class="opt-letter">'+'ABCD'[j]+'</span><span>'+escQ(opt)+mark+'</span></button>';});
+    if(chosen!==undefined)h+='<div class="feedback-q '+(st==='right'?'ok':'bad')+'">'+(st==='right'?'✅ <b>Đúng rồi!</b> ':'❌ <b>Chưa đúng.</b> Đáp án đúng là <b>'+'ABCD'[q.a]+'</b>. ')+escQ(q.e)+'</div>';
+  }else if(q.t==='true_false_group'){
+    var a=quiz.ans[i]||[null,null,null,null];
+    q.st.forEach(function(stmt,j){
+      h+='<div class="tf-row"><p class="tf-text"><b>'+'abcd'[j]+')</b> '+escQ(stmt[0])+'</p><div class="tf-btns">';
+      [true,false].forEach(function(v){
+        var cls='tf-btn',mark='';
+        if(a[j]!==null&&a[j]===v){cls+=(v===stmt[1]?' right':' wrong');mark=(v===stmt[1]?' ✓':' ✗');}
+        else if(a[j]!==null)cls+=' dim';
+        h+='<button class="'+cls+'" data-qtf="'+j+':'+(v?1:0)+'" aria-label="Ý '+'abcd'[j]+' chọn '+(v?'Đúng':'Sai')+'" aria-pressed="'+(a[j]===v)+'"'+(a[j]!==null?' disabled':'')+'>'+(v?'Đúng':'Sai')+mark+'</button>';});
+      h+='</div>';
+      if(a[j]!==null&&a[j]!==stmt[1])h+='<div class="small tf-hint">Ý này là <b>'+(stmt[1]?'Đúng':'Sai')+'</b> nhé.</div>';
+      h+='</div>';});
+    if(st==='right'||st==='wrong')h+='<div class="feedback-q '+(st==='right'?'ok':'bad')+'">'+(st==='right'?'✅ <b>Đúng cả 4 ý!</b> ':'❌ <b>Có ý chưa đúng</b> (xem dấu ✗ ở trên). ')+'Đáp án: '+escQ(q.e)+'</div>';
+  }else{
+    h+='<textarea class="essay-box" data-qessay="1" rows="4" placeholder="Bé viết câu trả lời của mình vào đây trước, rồi mới xem gợi ý nhé…">'+escQ(quiz.essay[i]||'')+'</textarea>';
+    if(!quiz.revealed[i])h+='<button class="ans-btn" data-qreveal="1">Xem gợi ý trả lời</button>';
+    else{
+      h+='<div class="feedback-q ok"><b>Gợi ý trả lời:</b> '+escQ(q.a)+'</div>';
+      h+='<div class="tf-btns essay-self"><button class="tf-btn'+(quiz.self[i]===true?' right':'')+'" data-qself="1" aria-pressed="'+(quiz.self[i]===true)+'">✓ Bé làm được</button>'
+        +'<button class="tf-btn'+(quiz.self[i]===false?' wrong':'')+'" data-qself="0" aria-pressed="'+(quiz.self[i]===false)+'">↻ Bé chưa làm được</button></div>';
+    }
+  }
+  h+='<div class="quiz-nav"><button class="chip" data-qnav="-1"'+(quiz.idx===0?' disabled':'')+'>← Câu trước</button>'
+    +'<button class="chip chip-next" data-qnav="1"'+(quiz.idx>=list.length-1?' disabled':'')+'>Câu tiếp theo →</button></div>';
+  h+='<div class="small" style="margin-top:14px">Nhảy tới câu:</div><div class="jump-grid">';
+  list.forEach(function(li,pos){var s=qStatus(li);
+    h+='<button class="jump-btn '+s+(pos===quiz.idx?' current':'')+'" data-qjump="'+pos+'" aria-label="Tới câu '+(pos+1)+'">'+(pos+1)+'</button>';});
+  h+='</div></div>';
+  box.innerHTML=h;
+  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.addEventListener('click',function(e){
+  var box=document.getElementById('tinQuiz');if(!box||!box.contains(e.target))return;
+  var b=e.target.closest('button');if(!b)return;
+  var list=quizList(),i=list[quiz.idx];
+  if(b.hasAttribute('data-qfilter')){quiz.filter=b.getAttribute('data-qfilter');quiz.idx=0;quiz.confirmReset=false;renderQuiz(false);}
+  else if(b.hasAttribute('data-qreset')){if(!quiz.confirmReset){quiz.confirmReset=true;renderQuiz(false);}
+    else{quiz.ans={};quiz.self={};quiz.revealed={};quiz.essay={};quiz.idx=0;quiz.confirmReset=false;if(quiz.filter==='wrong')quiz.filter='all';renderQuiz(false);}}
+  else if(b.hasAttribute('data-qopt')){if(quiz.ans[i]===undefined)quiz.ans[i]=parseInt(b.getAttribute('data-qopt'),10);renderQuiz(false);}
+  else if(b.hasAttribute('data-qtf')){var p=b.getAttribute('data-qtf').split(':');var j=parseInt(p[0],10);
+    if(!quiz.ans[i])quiz.ans[i]=[null,null,null,null];
+    if(quiz.ans[i][j]===null)quiz.ans[i][j]=(p[1]==='1');renderQuiz(false);}
+  else if(b.hasAttribute('data-qreveal')){quiz.revealed[i]=true;renderQuiz(false);}
+  else if(b.hasAttribute('data-qself')){quiz.self[i]=(b.getAttribute('data-qself')==='1');renderQuiz(false);}
+  else if(b.hasAttribute('data-qnav')){quiz.idx=Math.min(list.length-1,Math.max(0,quiz.idx+parseInt(b.getAttribute('data-qnav'),10)));renderQuiz(true);}
+  else if(b.hasAttribute('data-qjump')){quiz.idx=parseInt(b.getAttribute('data-qjump'),10);renderQuiz(true);}
+});
+document.addEventListener('input',function(e){
+  if(e.target.hasAttribute&&e.target.hasAttribute('data-qessay')){var list=quizList();quiz.essay[list[quiz.idx]]=e.target.value;}
+});
+
+var main=document.getElementById('main'),nav=document.getElementById('navScroll'),done={};
+DATA.forEach(function(s,i){
+  var b=document.createElement('button');b.className='nav-btn'+(s.hot?' hot':'')+(i===0?' active':'');b.textContent=s.icon+' '+s.name+(s.hot?' ⭐':'');b.setAttribute('data-t',s.id);nav.appendChild(b);
+  var sec=document.createElement('section');sec.className='subject'+(i===0?' active':'');sec.id=s.id;
+  var h='<div class="subj-head"><div class="subj-icon">'+s.icon+'</div><div><h2>'+s.name+'</h2><p>'+s.sub+'</p></div></div>';
+  if(s.note)h+='<div class="note">'+s.note+'</div>';
+  if(s.id==='tin'){h+='<div id="tinQuiz"></div>';}else s.lessons.forEach(function(L){
+    h+='<div class="lesson"><h3 class="'+L.c+'">'+L.t+'</h3><div class="count">'+L.q.length+' câu hỏi — trả lời trước, bấm xem đáp án sau nhé!</div>';
+    L.q.forEach(function(item,qi){
+      var vd=item[2]===1;
+      h+='<div class="qa'+(vd?' vd':'')+'"><p class="qq"><span class="num">Câu '+(qi+1)+':</span> '+item[0]+(vd?'<span class="tag">VẬN DỤNG</span>':'')+'</p><button class="ans-btn">Xem đáp án</button><div class="ans">'+item[1]+'</div></div>';
+    });
+    h+='</div>';
+  });
+  h+='<button class="mark-btn" data-subj="'+s.id+'">✓ Bé đã học xong môn '+s.name+'</button>';
+  sec.innerHTML=h;main.appendChild(sec);
+});
+renderQuiz(false);
+function upd(){var n=Object.keys(done).length;document.getElementById('progBar').style.width=(n/DATA.length*100)+'%';document.getElementById('progText').textContent='Đã học xong '+n+' / '+DATA.length+' môn'+(n===DATA.length?' — Tuyệt vời, bé đã ôn hết rồi! 🎉':'');}
+nav.addEventListener('click',function(e){var b=e.target.closest('.nav-btn');if(!b)return;document.querySelectorAll('.nav-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.querySelectorAll('.subject').forEach(function(x){x.classList.remove('active')});document.getElementById(b.getAttribute('data-t')).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});});
+main.addEventListener('click',function(e){
+  if(e.target.classList.contains('ans-btn')){var a=e.target.parentElement.querySelector('.ans');var sh=a.classList.toggle('show');e.target.textContent=sh?'Ẩn đáp án':'Xem đáp án';}
+  if(e.target.classList.contains('mark-btn')){var id=e.target.getAttribute('data-subj');if(done[id]){delete done[id];e.target.classList.remove('done');e.target.textContent='✓ Bé đã học xong môn này';}else{done[id]=1;e.target.classList.add('done');e.target.textContent='Đã học xong ✓ — bấm để bỏ đánh dấu';}upd();}
+});
+</script>
+</body>
+</html>
